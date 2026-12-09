@@ -12,6 +12,14 @@ css:
   # Images should all be between 300 and 350 pixels wide, and no more than 180px tall
 
   supporters = site.indexpage[:supporters]
+
+  # Height that gives a logo roughly the same area as the others, so wide and
+  # square logos look balanced next to each other. size is a square logo's height.
+  logo_height = lambda do |svg, size|
+    view_box = svg[/viewBox="([^"]+)"/, 1].to_s.split.map(&:to_f)
+    ratio = view_box.size == 4 && view_box[3] > 0 ? view_box[2] / view_box[3] : 2
+    "#{(size / Math.sqrt(ratio)).round(3)}rem"
+  end
   slides = site.indexpage[:carousel]
   latestRelease = site.jenkins.stable
   users = [
@@ -105,7 +113,9 @@ css:
         %div.app-marquee
           %div.app-marquee__track
             - users.shuffle.each do |user|
-              = File.read("content/images/sponsors/#{user[:image]}.svg")
+              - svg = File.read("content/images/sponsors/#{user[:image]}.svg")
+              %span.app-marquee__logo{:style => "--logo-height: #{logo_height.call(svg, 3.5)}"}
+                = svg
 
   :javascript
     document.addEventListener("DOMContentLoaded", () => {
@@ -287,11 +297,8 @@ css:
         %ul.app-sponsors
           - supporters.select{|sponsor| sponsor[:logo]}.each do |sponsor|
             - svg = File.read("content/images/sponsors/#{sponsor[:logo]}")
-            - view_box = svg[/viewBox="([^"]+)"/, 1].to_s.split.map(&:to_f)
-            - ratio = view_box.size == 4 && view_box[3] > 0 ? view_box[2] / view_box[3] : 2
-            -# Give every logo roughly the same area, so wide and square logos look balanced
             %li
-              %a.app-sponsors__item{:href => sponsor[:url], :style => "--logo-height: #{(4.0 / Math.sqrt(ratio)).round(3)}rem"}
+              %a.app-sponsors__item{:href => sponsor[:url], :style => "--logo-height: #{logo_height.call(svg, 4.0)}"}
                 %span.visually-hidden= sponsor[:name]
                 = svg
 

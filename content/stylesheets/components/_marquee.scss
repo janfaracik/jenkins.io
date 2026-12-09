@@ -11,13 +11,24 @@
     will-change: transform;
     transform: translate3d(0, 0, 0);
     padding: 12px 0;
+  }
+
+  // Each logo sets --logo-height so they all cover a similar area
+  &__logo {
+    display: flex;
+    flex: 0 0 auto;
+    color: var(--color--secondary);
 
     svg {
-      height: 32px;
-      width: auto;
       display: block;
-      flex: 0 0 auto;
-      color: var(--color--secondary);
+      width: auto;
+      // Very wide or very square logos still need a floor and a ceiling
+      height: clamp(1.625rem, var(--logo-height, 2rem), 2.5rem);
+    }
+
+    // Paint every logo in one colour, whatever colours the file uses
+    svg :not([fill="none"], defs, defs *, title, style) {
+      fill: currentColor !important;
     }
   }
 }

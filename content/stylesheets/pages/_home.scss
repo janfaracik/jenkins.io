@@ -9,6 +9,16 @@
   }
 }
 
+// Line the fixed header up with the panes' inset
+body:has(.app-home-pane) .app-nav {
+  top: var(--app-pane-inset);
+
+  // Stretch the scroll backdrop over the inset, so content doesn't show through the gap
+  &::before {
+    top: calc(-1 * var(--app-pane-inset));
+  }
+}
+
 // Rounded, inset pane wrapping each section
 .app-home-pane {
   position: relative;
@@ -18,7 +28,7 @@
     background: color-mix(in oklch, black 0.5%, oklch(from oklch(from oklch(65.13% 0.1987 265) 98% 0.015 h) 0.205 0.016 h));
   }
 
-  margin: 0.3125rem;
+  margin: var(--app-pane-inset);
   border-radius: 0.6875rem;
   overflow: hidden;
 
@@ -155,7 +165,7 @@
   grid-template-columns: 2fr 1fr;
   align-items: center;
   // Fill the pane: viewport minus its top and bottom margins
-  min-height: calc(100vh - 0.625rem);
+  min-height: calc(100vh - 2 * var(--app-pane-inset));
 
   &__contents {
     display: flex;
