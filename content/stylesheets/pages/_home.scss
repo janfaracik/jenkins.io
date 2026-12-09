@@ -2,31 +2,31 @@
 .app-home {
   width: 100vw;
   overflow-x: hidden;
-  background: rgb(250, 250, 250);
+  background: var(--app-home-background);
+}
 
-  @media (prefers-color-scheme: dark) {
-    background: color-mix(in sRGB, oklch(from oklch(from oklch(65.13% 0.1987 265) 98% 0.015 h) 0.175 0.015 h), oklch(from oklch(from oklch(65.13% 0.1987 265) 98% 0.015 h) 0.7 0.03 h) 2.5%);
+// The footer sits outside .app-home, so give the page and footer the same backdrop and pane colours
+body:has(.app-home-pane) {
+  background: var(--app-home-background);
+
+  jio-footer {
+    --jio-footer-background: var(--app-pane-background);
+    --jio-footer-inset: var(--app-pane-inset);
+    padding-top: 0;
   }
 }
 
-// Line the fixed header up with the panes' inset
-body:has(.app-home-pane) .app-nav {
+// Line the fixed header up with the panes' inset, and stretch its scroll
+// backdrop over the inset so content doesn't show through the gap
+body:has(.app-home-pane) jio-navbar {
   top: var(--app-pane-inset);
-
-  // Stretch the scroll backdrop over the inset, so content doesn't show through the gap
-  &::before {
-    top: calc(-1 * var(--app-pane-inset));
-  }
+  --jio-navbar-backdrop-overhang: var(--app-pane-inset);
 }
 
 // Rounded, inset pane wrapping each section
 .app-home-pane {
   position: relative;
-  background: rgb(252, 252, 252);
-
-  @media (prefers-color-scheme: dark) {
-    background: color-mix(in oklch, black 0.5%, oklch(from oklch(from oklch(65.13% 0.1987 265) 98% 0.015 h) 0.205 0.016 h));
-  }
+  background: var(--app-pane-background);
 
   margin: var(--app-pane-inset);
   border-radius: 0.6875rem;

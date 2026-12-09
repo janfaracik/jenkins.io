@@ -23,6 +23,7 @@ exec docker run --rm \
     ${ADDITIONAL_ARGS} \
     -u $(id -u):$(id -g) \
     -e LANG=C.UTF-8 \
+    -e JIO_COMPONENTS_URL \
     -e HOME="${PWD}" \
     -e  GEM_HOME="${PWD}/vendor/gems" \
     -e  BUNDLE_PATH="${PWD}/vendor/gems" \

@@ -103,12 +103,20 @@
       :defer => "",
       :data-stencil-namespace => "ionicons"}
 
-    %script{:src => "https://cdn.jsdelivr.net/npm/@jenkinsci/jenkins-io-components/+esm",
-      :type => "module",
-      :defer => ""}
-    %script{:src => "https://cdn.jsdelivr.net/npm/@jenkinsci/jenkins-io-components/",
-      :nomodule => "",
-      :defer => ""}
+    - # Set JIO_COMPONENTS_URL (e.g. http://localhost:4243) to try a local build of
+    - # jenkins-io-components instead of the published one
+    - jio_components_url = ENV['JIO_COMPONENTS_URL'].to_s.chomp('/')
+    - if jio_components_url.empty?
+      %script{:src => "https://cdn.jsdelivr.net/npm/@jenkinsci/jenkins-io-components/+esm",
+        :type => "module",
+        :defer => ""}
+      %script{:src => "https://cdn.jsdelivr.net/npm/@jenkinsci/jenkins-io-components/",
+        :nomodule => "",
+        :defer => ""}
+    - else
+      %script{:src => "#{jio_components_url}/jio-components.esm.js",
+        :type => "module",
+        :defer => ""}
 
     %jio-footer{:property => "https://www.jenkins.io",
       :githubRepo => "jenkins-infra/jenkins.io",

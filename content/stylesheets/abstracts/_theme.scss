@@ -17,6 +17,9 @@
 
   // Gap between the page edge and the home page's rounded panes
   --app-pane-inset: 0.3125rem;
+  // Home page backdrop, and the panes that sit on it
+  --app-home-background: rgb(250, 250, 250);
+  --app-pane-background: rgb(252, 252, 252);
 
   --control-shadow: 0 2px 2px color-mix(in srgb, black 2%, transparent);
 
@@ -41,6 +44,8 @@
 
 @media screen and (prefers-color-scheme: dark) {
   :root {
+    --app-home-background: color-mix(in sRGB, oklch(from oklch(from oklch(65.13% 0.1987 265) 98% 0.015 h) 0.175 0.015 h), oklch(from oklch(from oklch(65.13% 0.1987 265) 98% 0.015 h) 0.7 0.03 h) 2.5%);
+    --app-pane-background: color-mix(in oklch, black 0.5%, oklch(from oklch(from oklch(65.13% 0.1987 265) 98% 0.015 h) 0.205 0.016 h));
     --background: hsl(240, 15%, 10%);
     --color: hsl(240, 15%, 95%);
     --color--secondary: hsl(240, 20%, 70%);

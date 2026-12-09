@@ -1,18 +1,1 @@
-%div.app-nav.app-container
-  %div.app-nav__logo
-    %a{:href => '/'}
-      %img{:src => "/images/logos/jenkins/jenkins.svg", :aria-hidden => true}
-      Jenkins
-  %div.app-nav__links
-    %a{:href => '/doc'}
-      Docs
-    %a{:href => 'https://plugins.jenkins.io'}
-      Plugins
-    %a{:href => '/blog'}
-      Blog
-    %a{:href => '/participate'}
-      Contribute
-    %a{:href => '/download'}
-      Download
-    %button.app-nav__search{:aria-label => 'Search'}
-      %ion-icon{:name => "search-outline"}
+%jio-navbar#ji-toolbar{:property=>"https://www.jenkins.io", :theme => "auto", :showSearchBox=>!page.hide_search_bar}
