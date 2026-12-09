@@ -31,7 +31,7 @@ For example, the addition might look like:
     <dependency>
       <groupId>io.jenkins.tools.bom</groupId>
       <artifactId>bom-2.555.x</artifactId>
-      <version>7093.v37de7b_4a_8a_4f</version>
+      <version>7499.v83b_a_de8d2a_25</version>
       <scope>import</scope>
       <type>pom</type>
     </dependency>
