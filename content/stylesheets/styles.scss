@@ -917,7 +917,7 @@
   .app-button--dark {
     font-weight: 450;
     background: transparent;
-    border: 2px solid color-mix(in srgb, var(--color--secondary) 35%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color--secondary) 35%, transparent);
     color: var(--color) !important;
     z-index: 1;
 
@@ -934,8 +934,8 @@
   }
 
   h2 {
-    font-family: "Georgia";
-    font-size: 1.75rem;
+    font-family: inherit;
+    font-size: 1.25rem;
     margin: 0;
     text-box: cap alphabetic;
 
@@ -965,7 +965,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    border: 1px solid color-mix(in srgb, currentColor 5%, transparent);
+    border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
     border-radius: inherit;
     pointer-events: none;
     z-index: 2;

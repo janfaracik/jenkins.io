@@ -49,23 +49,9 @@ css:
     },
     {
       id: "to-make-better-recommendations",
-      organisation: 'taboola',
+      organisation_name: 'Taboola',
       quote: '"Jenkins pipelines made the implementation of a very complex flow easy."',
       description: "Tidhar Klein Orbach",
-      image: "https://stories.jenkins.io/static/706848b8bebd3b0b79e7b4e238c14a81/7ab40/quote.png"
-    },
-    {
-      id: "to-build-ci-cd-that-fits-advanced-and-unique-use-cases",
-      organisation: 'camunda',
-      quote: '"What helped us a lot is Jenkins\' extensibility, using Jenkins plugins and shared libraries; Jenkins is more like a framework to develop CI/CD that can fit any use case"',
-      description: "Ahmed AbouZaid",
-      image: "https://stories.jenkins.io/static/ac30b91e34679258c32685dcd0c69961/6ac16/quote.jpg"
-    },
-    {
-      id: "to-automate-everything-for-a-digital-transformation-journey",
-      organisation: 'wipro',
-      quote: '"Because of Jenkins we have reduced more than 70% of manual and maintenance work and the team can now focus on more innovative ideas. Jenkins is a reliable tool to help us get continuous feedback in the sprint cycle which helps the team deliver user stories faster."',
-      description: "Sachidananda Pattnaik",
       image: "https://stories.jenkins.io/static/706848b8bebd3b0b79e7b4e238c14a81/7ab40/quote.png"
     }
   ]
@@ -198,7 +184,10 @@ css:
                 %img{:src => story[:image], :aria-hidden => false}
                 = story[:description]
                 for
-                = File.read("content/images/sponsors/#{story[:organisation]}.svg")
+                - if story[:organisation]
+                  = File.read("content/images/sponsors/#{story[:organisation]}.svg")
+                - else
+                  = story[:organisation_name]
                 %ion-icon{:name => "chevron-forward-outline"}
 
   %div.app-home-pane
