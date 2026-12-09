@@ -217,3 +217,9 @@
     box-shadow: 0 0 0 5px color-mix(in srgb, var(--card-background) 7.5%, transparent);
   }
 }
+
+// Heading above a list of blog cards
+.app-cards-heading {
+  margin: 0;
+  font-family: "Georgia";
+}

@@ -1,0 +1,23 @@
+// Endlessly scrolling row of logos; the track is moved by a script on the page
+.app-marquee {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+
+  &__track {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    padding: 12px 0;
+
+    svg {
+      height: 32px;
+      width: auto;
+      display: block;
+      flex: 0 0 auto;
+      color: var(--color--secondary);
+    }
+  }
+}

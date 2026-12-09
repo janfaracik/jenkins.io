@@ -1,70 +1,523 @@
-.sponsorblock-wrapper {
-  background: color-mix(in hsl, var(--color), transparent 95%);
+// Page wrapper: the darker backdrop the panes sit on
+.app-home {
+  width: 100vw;
+  overflow-x: hidden;
+  background: rgb(250, 250, 250);
+
+  @media (prefers-color-scheme: dark) {
+    background: color-mix(in sRGB, oklch(from oklch(from oklch(65.13% 0.1987 265) 98% 0.015 h) 0.175 0.015 h), oklch(from oklch(from oklch(65.13% 0.1987 265) 98% 0.015 h) 0.7 0.03 h) 2.5%);
+  }
 }
 
-#sponsorsblock {
+// Rounded, inset pane wrapping each section
+.app-home-pane {
   position: relative;
-  text-align: center;
-  padding: 3rem 2rem;
+  background: rgb(252, 252, 252);
 
-  p {
-    font-weight: 500;
+  @media (prefers-color-scheme: dark) {
+    background: color-mix(in oklch, black 0.5%, oklch(from oklch(from oklch(65.13% 0.1987 265) 98% 0.015 h) 0.205 0.016 h));
   }
 
-  .sponsors {
-    ul {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 2rem;
-      list-style-type: none;
-      padding: 0;
-      text-align: center;
+  margin: 0.3125rem;
+  border-radius: 0.6875rem;
+  overflow: hidden;
+
+  // Border drawn over the pane's contents rather than around them
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--jenkins-border);
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  > .app-container {
+    margin-top: 0;
+    padding-block: 0;
+    min-height: unset;
+  }
+}
+
+.app-home-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  position: relative;
+  padding-block: 5rem;
+
+  // Intro on the left, button on the right
+  .app-home-section__header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+
+    .app-button {
+      grid-column: 2;
+    }
+  }
+
+  // Heading and description read as one sentence
+  .app-home-section__intro {
+    max-width: 36rem;
+    font-size: 1.5rem;
+    line-height: 1.4;
+    text-wrap: balance;
+    text-box: cap alphabetic;
+
+    h2,
+    p {
+      display: inline;
       margin: 0;
+      font-size: inherit;
+      line-height: inherit;
+    }
 
-      li {
-        display: contents;
+    h2 {
+      font-weight: inherit;
+      color: var(--color);
+    }
 
-        a {
-          transition: 0.2s ease;
+    h2:has(+ p)::after {
+      content: ".";
+    }
 
-          svg {
-            color: var(--color);
-            width: 120px;
-            height: 100px;
-            flex-grow: 1;
-          }
+    p {
+      color: var(--color--secondary);
+    }
+  }
 
-          &:hover {
-            opacity: 0.75;
-          }
+  .app-button {
+    font-size: 1.25rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    --button-background: transparent !important;
+    color: var(--text-color) !important;
+    position: relative;
+    z-index: 0;
+    background-color: color-mix(in srgb, var(--color--secondary) 5%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color--secondary) 10%, transparent);
+    box-shadow: inset 0 10px 10px color-mix(in srgb, white 1.5%, transparent), var(--control-shadow);
+    text-box: cap alphabetic;
+    gap: 0.5rem;
+  }
 
-          &:active {
-            opacity: 0.5;
-            scale: 0.9;
-          }
-        }
+  .app-button--primary {
+    font-weight: 500;
+    background-color: var(--accent-color);
+    color: white !important;
+  }
+
+  .app-button--dark {
+    font-weight: 450;
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--color--secondary) 35%, transparent);
+    color: var(--color) !important;
+    z-index: 1;
+
+    ion-icon:last-of-type {
+      margin-right: -0.375rem;
+      transition: 0.2s ease;
+    }
+
+    &:hover {
+      ion-icon:last-of-type {
+        translate: 0.25rem 0;
       }
     }
   }
 
-  .supporters {
-    padding-top: 3rem;
+  h2 {
+    font-family: inherit;
+    font-size: 1.25rem;
+    margin: 0;
+    text-box: cap alphabetic;
 
-    ul {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      list-style-type: none;
-      text-align: center;
-      margin: 0;
-      gap: 1.5rem;
-      padding: 0;
+    span {
+      background-color: var(--accent-color);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+    }
+  }
 
-      li {
-        display: contents;
+  // The section's own padding already spaces the blog cards
+  .app-cards {
+    margin-bottom: 0;
+  }
+}
+
+// Hero
+.app-home-landing {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: center;
+  // Fill the pane: viewport minus its top and bottom margins
+  min-height: calc(100vh - 0.625rem);
+
+  &__contents {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  &__description {
+    margin: 0;
+    font-size: 1.25rem;
+    max-width: 750px;
+    color: var(--color--secondary);
+    line-height: 1.66;
+    text-box: cap alphabetic;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  &__logo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 100%;
+      height: auto;
+      max-height: 55vh;
+      z-index: 1;
+    }
+
+    // Coloured rays behind the logo
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      translate: -50% -50%;
+      width: 200vmax;
+      height: 200vmax;
+      background: linear-gradient(45deg, var(--red) 25%, var(--blue), var(--green), var(--orange), var(--purple) 60%);
+      mask-image: repeating-conic-gradient(
+        from 10deg,
+        rgba(0, 0, 0, 1) 0deg 6deg,
+        rgba(0, 0, 0, 0.7) 12deg,
+        rgba(0, 0, 0, 0.35) 18deg,
+        rgba(0, 0, 0, 0.2) 22deg,
+        rgba(0, 0, 0, 0.35) 26deg,
+        rgba(0, 0, 0, 0.7) 32deg,
+        rgba(0, 0, 0, 1) 40deg
+      );
+      opacity: 0.125;
+      pointer-events: none;
+
+      @media (prefers-color-scheme: dark) {
+        opacity: 0.065;
+      }
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      translate: -50% -50%;
+      width: 200vmax;
+      height: 200vmax;
+      background: var(--color--secondary);
+      opacity: 0.05;
+      pointer-events: none;
+
+      @media (prefers-color-scheme: dark) {
+        opacity: 0;
+      }
+    }
+  }
+
+  @media (max-width: 1024px) {
+    display: flex;
+    flex-direction: column;
+
+    .app-home-landing__logo {
+      display: none;
+    }
+  }
+
+  h1 {
+    font-family: "Georgia";
+    font-size: 2.5rem;
+    margin: 0;
+    text-box: cap alphabetic;
+
+    span {
+      background-color: var(--accent-color);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+    }
+  }
+}
+
+// Full-width band holding the logo marquee
+.app-logos {
+  display: flex;
+  gap: 1.5rem;
+  overflow: auto clip;
+  width: 100vw;
+  margin-left: 50%;
+  translate: -50% 0;
+  background: color-mix(in srgb, var(--color--secondary) 5%, transparent);
+}
+
+// Full-width, horizontally scrolling row of story cards that lines up with the container
+.app-stories {
+  $contentWidth: clamp(#{$app-tablet-breakpoint}, 85vw, 1600px);
+  $containerPad: 1rem;
+
+  display: flex;
+  gap: 1.5rem;
+  overflow: auto clip;
+  width: 100vw;
+  margin-left: 50%;
+  translate: -50% 0;
+  // Extra block padding leaves room for the cards' shadows and hover scale
+  padding-block: 5rem;
+  margin-block: -5rem;
+  padding-inline: calc((100vw - #{$contentWidth}) / 2 + #{$containerPad});
+  scroll-padding-left: calc((100vw - #{$contentWidth}) / 2 + #{$containerPad});
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+// Plugin cards: the first and last span two columns
+.app-plugins {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+
+  > :first-child,
+  > :last-child {
+    grid-column: span 2;
+  }
+}
+
+// "Why Jenkins"
+.app-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem 2.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style-type: none;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $app-mobile-breakpoint) {
+    grid-template-columns: 1fr;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__icon {
+    margin-bottom: 0.75rem;
+    font-size: 3rem;
+    color: var(--color);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: inherit;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__description {
+    margin: 0;
+    color: var(--color--secondary);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+}
+
+// Major sponsors' logos. Each logo sets --logo-height so they all cover a similar area.
+.app-sponsors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem 3rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style-type: none;
+
+  @media (max-width: $app-tablet-breakpoint) {
+    justify-content: center;
+  }
+
+  li {
+    display: flex;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    color: var(--color) !important;
+    transition: opacity 0.2s ease, translate 0.2s ease;
+
+    svg {
+      width: auto;
+      height: var(--logo-height, 2.75rem);
+    }
+
+    &:hover {
+      opacity: 0.7;
+      translate: 0 -2px;
+    }
+  }
+}
+
+// Organizations that support the project through free licenses, as a sentence
+.app-supporters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 48rem;
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  text-wrap: pretty;
+
+  &__title {
+    margin: 0;
+    color: var(--color--secondary);
+    font-size: inherit;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    line-height: 1.8;
+
+    li {
+      display: inline;
+      white-space: nowrap;
+    }
+
+    li:not(:last-child)::after {
+      content: ",";
+      color: var(--color--secondary);
+      margin-right: 0.35em;
+    }
+
+    li:last-child::before {
+      content: "and ";
+      color: var(--color--secondary);
+    }
+
+    a {
+      color: var(--color) !important;
+      text-decoration: none !important;
+
+      &:hover {
+        text-decoration: underline !important;
       }
     }
   }
 }
 
+// Community takes on the Jenkins logo
+.app-artwork {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: $app-mobile-breakpoint) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color--secondary) !important;
+    text-decoration: none !important;
+
+    &:hover {
+      color: var(--color) !important;
+
+      .app-artwork__image {
+        rotate: -3deg;
+      }
+    }
+  }
+
+  &__image {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    transition: rotate 0.2s ease;
+  }
+}
+
+// Full-width row of contributor avatars that bob in a wave
+.app-contributors {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  margin-left: 50%;
+  translate: -50% 0;
+
+  & > * {
+    flex-shrink: 0;
+    padding: 0;
+  }
+
+  & > img {
+    width: 7rem;
+    height: 7rem;
+    animation: app-contributors-wave 2s ease-in-out infinite;
+    will-change: transform;
+    transform: translateY(4px);
+  }
+
+  @for $i from 1 through 20 {
+    & > img:nth-child(#{$i}) {
+      animation-delay: $i * 0.2s;
+    }
+  }
+}
+
+@keyframes app-contributors-wave {
+  0%, 100% {
+    transform: translateY(4px);
+  }
+  50% {
+    transform: translateY(-4px);
+    scale: 1.05;
+  }
+}

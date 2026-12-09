@@ -1,0 +1,140 @@
+@keyframes app-nav-shadow-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes app-nav-logo-in {
+  from { transform: scale(0); }
+  to   { transform: scale(1); translate: 0; opacity: 1; margin-left: 0 }
+}
+
+.app-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding-block: 1rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: unset;
+  margin-top: unset;
+
+  // Blurred backdrop that fades in over the first 100px of scroll
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    bottom: 0;
+    translate: -50% 0;
+    width: 100vw;
+
+    backdrop-filter: blur(30px);
+    opacity: 0;
+    background: color-mix(in srgb, var(--background) 65%, transparent);
+    box-shadow: var(--control-shadow);
+
+    animation-name: app-nav-shadow-in;
+    animation-duration: 1s; // ignored for scroll timelines, but required
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px 100px;
+    z-index: -1;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: stretch;
+    justify-content: start;
+    width: 150px;
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: "Georgia";
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--color);
+      text-decoration: none;
+
+      // Logo pops in once the page has scrolled past the hero
+      img {
+        width: 2.25rem;
+        height: 2.25rem;
+        margin-left: -2.75rem;
+        translate: 2.25rem 0;
+        opacity: 0;
+
+        transform: scale(0);
+        will-change: transform;
+
+        animation: app-nav-logo-in 1s linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 100vh 101vh;
+      }
+    }
+  }
+
+  &__links {
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+    gap: 0.1875rem;
+
+    a, button {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color);
+      font-weight: 550;
+      border-radius: 100px;
+      padding-inline: 1rem;
+      text-decoration: none;
+      transition: 0.2s ease;
+      appearance: none;
+      background: none;
+      outline: none;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      height: 2.375rem;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        opacity: 0;
+        transition: 0.2s ease;
+        z-index: -1;
+        background: color-mix(in srgb, currentColor 5%, transparent);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 5%, transparent), var(--control-shadow);
+        color: var(--color);
+        scale: 0.85;
+      }
+
+      &:hover {
+        &::before {
+          opacity: 1;
+          scale: 1;
+        }
+      }
+    }
+  }
+
+  &__search {
+    padding-inline: 0 !important;
+    aspect-ratio: 1;
+    font-size: 1rem !important;
+    --ionicon-stroke-width: 55px;
+  }
+}
