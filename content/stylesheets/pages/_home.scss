@@ -16,13 +16,6 @@ body:has(.app-home-pane) {
   }
 }
 
-// Line the fixed header up with the panes' inset, and stretch its scroll
-// backdrop over the inset so content doesn't show through the gap
-body:has(.app-home-pane) jio-navbar {
-  top: var(--app-pane-inset);
-  --jio-navbar-backdrop-overhang: var(--app-pane-inset);
-}
-
 // Rounded, inset pane wrapping each section
 .app-home-pane {
   position: relative;
@@ -41,6 +34,16 @@ body:has(.app-home-pane) jio-navbar {
     border-radius: inherit;
     pointer-events: none;
     z-index: 2;
+  }
+
+  // Edge to edge, for the hero
+  &--flush {
+    margin: 0;
+    border-radius: 0;
+
+    &::after {
+      content: none;
+    }
   }
 
   > .app-container {
@@ -164,8 +167,7 @@ body:has(.app-home-pane) jio-navbar {
   display: grid;
   grid-template-columns: 2fr 1fr;
   align-items: center;
-  // Fill the pane: viewport minus its top and bottom margins
-  min-height: calc(100vh - 2 * var(--app-pane-inset));
+  min-height: 100vh;
 
   &__contents {
     display: flex;
