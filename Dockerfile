@@ -1,4 +1,4 @@
-FROM node:22.22.0 as node
+FROM node:24.21.0 as node
 ENV USE_LOCAL_NODE=true
 
 WORKDIR /usr/src/jenkinsio/build/_site/
@@ -8,10 +8,10 @@ ENV FONTS_DIR=/usr/src/jenkinsio/build/_site/css/fonts
 COPY Makefile package* ./
 COPY scripts ./scripts
 
-RUN npm install
+RUN npm ci
 RUN make assets
 
-FROM ruby:3.4.7 as builder
+FROM ruby:3.4.8 AS builder
 ENV USE_LOCAL_RUBY=true
 
 # throw errors if Gemfile has been modified since Gemfile.lock

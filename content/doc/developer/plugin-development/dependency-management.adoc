@@ -94,9 +94,9 @@ To use the Jenkins plugin BOM in your plugin:
     <dependencies>
         <dependency>
             <groupId>io.jenkins.tools.bom</groupId>
-            <artifactId>bom-2.516.x</artifactId>
+            <artifactId>bom-2.555.x</artifactId>
             <!-- Latest version goes here -->
-            <version>6098.v29a_dff8a_0c19</version>
+            <version>7093.v37de7b_4a_8a_4f</version>
             <scope>import</scope>
             <type>pom</type>
         </dependency>
