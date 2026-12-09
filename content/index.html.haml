@@ -56,18 +56,18 @@ css:
     }
   ]
   features = [
-    { title: "Free and open source", icon: "lock-closed-outline",
-      description: "Jenkins is MIT-licensed and free to use, no matter how big your team gets." },
+    { title: "Proven at scale", icon: "shield-checkmark-outline",
+      description: "Trusted in production for over 15 years by the world's biggest engineering teams." },
     { title: "Plugins", icon: "extension-puzzle-outline",
-      description: "Plugins add support for Git, GitHub, AWS, Slack and most other tools you use." },
+      description: "The largest plugin ecosystem in CI/CD, covering GitHub, AWS, Slack, and more." },
     { title: "Pipeline as code", icon: "code-slash-outline",
-      description: "Write your pipeline in a Jenkinsfile and keep it in the same repository as your code." },
+      description: "Model anything from one build to complex multi-stage releases in a Jenkinsfile." },
     { title: "Distributed builds", icon: "git-network-outline",
-      description: "Run builds on agents across Linux, Windows, macOS, Docker and Kubernetes." },
+      description: "Scale across hundreds of agents on Linux, Windows, macOS, Docker, and Kubernetes." },
     { title: "Self-hosted", icon: "server-outline",
-      description: "Install it on your own servers, in the cloud or on a network with no internet access." },
-    { title: "Mature", icon: "shield-checkmark-outline",
-      description: "Used in production for over 15 years, by small teams and large enterprises alike." }
+      description: "Run it anywhere: your own data center, any cloud, or fully air-gapped networks." },
+    { title: "Free and open source", icon: "lock-closed-outline",
+      description: "MIT-licensed and free forever, whether you run ten builds a day or ten thousand." }
   ]
   plugins = [
     { id: "pipeline-graph-view", title: "Pipeline Graph View", description: "Pipeline Graph View makes it easy to view pipeline progress and structure.", icon: 'git-network-outline', gradient1: "#dff7e4", gradient2: "#c89aff" },
@@ -158,7 +158,7 @@ css:
           .lordeeeee__text
             %h2 Why Jenkins
             %p{:class => 'app-home-landing__contents__description'}
-              Automate building, testing and deploying any project.
+              Built to automate anything, from a single project to an entire company.
           %a.app-button.app-button--dark{:href => "/doc/pipeline/tour/getting-started/"}
             Get started
             %ion-icon{:name => "chevron-forward-outline"}
@@ -235,7 +235,7 @@ css:
           .lordeeeee__text
             %h2 There's a Jenkins for you
             %p{:class => 'app-home-landing__contents__description'}
-              Meet your Jenkins match - a gallery of playful, community-made Jenkins variations, each with its own personality and style.
+              Browse over 80 community-made takes on the Jenkins logo.
           %a.app-button.app-button--dark{:href => "artwork"}
             Find your Jenkins
             %ion-icon{:name => "chevron-forward-outline"}
@@ -243,8 +243,7 @@ css:
           - site.logo.to_a.shuffle.select { |_, logo| logo['vector'] }.first(6).each do |_, logo|
             %li
               %a.app-artwork__item{:href => "/artwork/##{text_to_id(logo['name'])}"}
-                %img.app-artwork__image{:src => expand_link("images/#{logo['vector']}"), :alt => "", :loading => "lazy"}
-                .app-artwork__name= logo['name']
+                %img.app-artwork__image{:src => expand_link("images/#{logo['vector']}"), :alt => logo['name'], :loading => "lazy"}
 
   %div.app-home-pane
     %div.app-container
@@ -253,7 +252,7 @@ css:
           .lordeeeee__text
             %h2 Get involved
             %p{:class => 'app-home-landing__contents__description'}
-              Jenkins wouldn't be Jenkins without its thousands of contributors. Every contribution matters: code, documentation, localization, blog posts, artwork, meetups, and more.
+              Join thousands of contributors in code, docs, translations, and more.
           %a.app-button.app-button--dark{:href => "participate"}
             %ion-icon{:name => "heart-outline"}
             Get involved
