@@ -184,6 +184,7 @@
 }
 
 .slidycard {
+  position: relative;
   height: 350px;
   background: linear-gradient(135deg, var(--gradient-1, gray), var(--gradient-2, gray));
   color: oklch(from var(--gradient-1, gray) 35% c h) !important;
@@ -266,6 +267,17 @@
       background: #0d0f13;
       filter: contrast(0.9);
     }
+  }
+
+  // Border drawn over the card's contents, matching the panes
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--jenkins-border);
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
   }
 }
 
@@ -965,6 +977,11 @@
   }
 }
 
+// The section's own padding already spaces the blog cards
+.app-home-section .app-cards {
+  margin-bottom: 0;
+}
+
 // Rounded, inset pane wrapping each homepage section
 .app-home-pane {
   position: relative;
@@ -982,7 +999,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+    border: var(--jenkins-border);
     border-radius: inherit;
     pointer-events: none;
     z-index: 2;

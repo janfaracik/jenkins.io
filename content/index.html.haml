@@ -223,10 +223,14 @@ css:
     %div.app-container
       %div.app-home-section
         .lordeeeee
-          %a.app-button.app-button--dark{:href => "blog"}
-            Read all about it
+          .lordeeeee__text
+            %h2 Blog
+            %p{:class => 'app-home-landing__contents__description'}
+              The latest news, releases, and stories from the Jenkins community.
+          %a.app-button.app-button--dark{:href => "/blog/"}
+            View blog
             %ion-icon{:name => "chevron-forward-outline"}
-        = partial('blogs.html.haml')
+        = partial('blogs.html.haml', :hide_heading => true)
 
   %div.app-home-pane
     %div.app-container

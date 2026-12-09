@@ -10,6 +10,11 @@
 
   --bs-code-color: var(--pink);
 
+  // Borders (names match Jenkins core)
+  --jenkins-border-width: 1px;
+  --jenkins-border-color: color-mix(in srgb, var(--color) 10%, transparent);
+  --jenkins-border: var(--jenkins-border-width) solid var(--jenkins-border-color);
+
   --blue: color(display-p3 0.135 0.417 0.93);
   --brown: color(display-p3 0.63 0.518 0.359);
   --cyan: color(display-p3 0.29 0.661 0.905);

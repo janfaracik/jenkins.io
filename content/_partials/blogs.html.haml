@@ -12,7 +12,8 @@
 
 - # Only render articles if we have them
 - if articles.size > 0
-  %h2.testingtestingtodo
-    The Jenkins Blog
+  - unless page.hide_heading
+    %h2.testingtestingtodo
+      The Jenkins Blog
 
   = partial('blogcardlist.html.haml', :posts => articles)
