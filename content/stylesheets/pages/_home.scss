@@ -1,19 +1,14 @@
 // Page wrapper: the darker backdrop the panes sit on
 .app-home {
   width: 100vw;
-  overflow-x: hidden;
+  // Trim sideways overflow without clipping the hero's rays as they run down the page
+  overflow-x: clip;
   background: var(--app-home-background);
 }
 
-// The footer sits outside .app-home, so give the page and footer the same backdrop and pane colours
+// The footer sits outside .app-home, so give the whole page the same backdrop
 body:has(.app-home-pane) {
   background: var(--app-home-background);
-
-  jio-footer {
-    --jio-footer-background: var(--app-pane-background);
-    --jio-footer-inset: var(--app-pane-inset);
-    padding-top: 0;
-  }
 }
 
 // Rounded, inset pane wrapping each section
@@ -23,6 +18,7 @@ body:has(.app-home-pane) {
 
   margin: var(--app-pane-inset);
   border-radius: 0.6875rem;
+  box-shadow: var(--app-pane-shadow);
   overflow: hidden;
 
   // Border drawn over the pane's contents rather than around them
@@ -36,10 +32,14 @@ body:has(.app-home-pane) {
     z-index: 2;
   }
 
-  // Edge to edge, for the hero
+  // Edge to edge, for the hero. It sits on the page background, and its rays
+  // spill out underneath the panes below.
   &--flush {
+    background: none;
+    box-shadow: none;
     margin: 0;
     border-radius: 0;
+    overflow: visible;
 
     &::after {
       content: none;
@@ -167,7 +167,7 @@ body:has(.app-home-pane) {
   display: grid;
   grid-template-columns: 2fr 1fr;
   align-items: center;
-  min-height: 100vh;
+  min-height: calc(100vh - 20px);
 
   &__contents {
     display: flex;
@@ -221,7 +221,10 @@ body:has(.app-home-pane) {
         rgba(0, 0, 0, 0.35) 26deg,
         rgba(0, 0, 0, 0.7) 32deg,
         rgba(0, 0, 0, 1) 40deg
-      );
+      ),
+      // Fade the rays out towards their ends, so they don't stop at a hard edge
+      radial-gradient(closest-side, #000 30%, transparent 75%);
+      mask-composite: intersect;
       opacity: 0.125;
       pointer-events: none;
 
@@ -239,6 +242,7 @@ body:has(.app-home-pane) {
       width: 200vmax;
       height: 200vmax;
       background: var(--color--secondary);
+      mask-image: radial-gradient(closest-side, #000 30%, transparent 75%);
       opacity: 0.05;
       pointer-events: none;
 

@@ -20,6 +20,7 @@
   // Home page backdrop, and the panes that sit on it
   --app-home-background: rgb(250, 250, 250);
   --app-pane-background: rgb(252, 252, 252);
+  --app-pane-shadow: 0 2px 2px color-mix(in sRGB, var(--black, black) 4%, transparent);
 
   --control-shadow: 0 2px 2px color-mix(in srgb, black 2%, transparent);
 
