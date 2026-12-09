@@ -62,6 +62,10 @@ css:
       description: "Jenkins is a self-contained Java-based program, ready to run out-of-the-box, with packages for Windows, Linux, macOS and other Unix-like operating systems." },
     { title: "Easy configuration", icon: "options-outline",
       description: "Jenkins can be easily set up and configured via its web interface, which includes on-the-fly error checks and built-in help." },
+    { title: "Plugins", icon: "extension-puzzle-outline",
+      description: "With 2300+ community contributed plugins, Jenkins integrates with practically every tool in the continuous integration and continuous delivery toolchain." },
+    { title: "Extensible", icon: "construct-outline",
+      description: "Jenkins can be extended via its plugin architecture, providing nearly infinite possibilities for what Jenkins can do." },
     { title: "Distributed", icon: "git-network-outline",
       description: "Jenkins can easily distribute work across multiple machines, helping drive builds, tests and deployments across multiple platforms faster." }
   ]
@@ -151,8 +155,10 @@ css:
     %div.app-container
       %div.app-home-section
         .lordeeeee
-          %h2
-            Why Jenkins
+          .lordeeeee__text
+            %h2 Why Jenkins
+            %p{:class => 'app-home-landing__contents__description'}
+              Free, open source and self-hosted, with the flexibility to automate almost anything.
           %a.app-button.app-button--dark{:href => "/doc/pipeline/tour/getting-started/"}
             Get started
             %ion-icon{:name => "chevron-forward-outline"}
@@ -167,10 +173,10 @@ css:
     %div.app-container
       %div.app-home-section
         .lordeeeee
-          %h2
-            Stories
-          %p{:class => 'app-home-landing__contents__description'}
-            Hear from experts on how they use Jenkins to power their workflows.
+          .lordeeeee__text
+            %h2 Stories
+            %p{:class => 'app-home-landing__contents__description'}
+              Hear from experts on how they use Jenkins to power their workflows.
           %a.app-button.app-button--dark{:href => "https://stories.jenkins.io"}
             View stories
             %ion-icon{:name => "chevron-forward-outline"}
@@ -194,10 +200,10 @@ css:
     %div.app-container
       %div.app-home-section
         .lordeeeee
-          %h2
-            Plugins
-          %p{:class => 'app-home-landing__contents__description'}
-            Make Jenkins your own with thousands of plugins available to install and customize.
+          .lordeeeee__text
+            %h2 Plugins
+            %p{:class => 'app-home-landing__contents__description'}
+              Make Jenkins your own with thousands of plugins available to install and customize.
           %a.app-button.app-button--dark{:href => "https://plugins.jenkins.io"}
             View plugins
             %ion-icon{:name => "chevron-forward-outline"}
@@ -226,10 +232,10 @@ css:
     %div.app-container
       %div.app-home-section
         .lordeeeee
-          %h2
-            There's a Jenkins for you
-          %p{:class => 'app-home-landing__contents__description'}
-            Meet your Jenkins match - a gallery of playful, community-made Jenkins variations, each with its own personality and style.
+          .lordeeeee__text
+            %h2 There's a Jenkins for you
+            %p{:class => 'app-home-landing__contents__description'}
+              Meet your Jenkins match - a gallery of playful, community-made Jenkins variations, each with its own personality and style.
           %a.app-button.app-button--dark{:href => "artwork"}
             Find your Jenkins
             %ion-icon{:name => "chevron-forward-outline"}
@@ -244,10 +250,10 @@ css:
     %div.app-container
       %div.app-home-section
         .lordeeeee
-          %h2
-            Get involved
-          %p{:class => 'app-home-landing__contents__description'}
-            Jenkins wouldn't be Jenkins without its thousands of contributors. Every contribution matters: code, documentation, localization, blog posts, artwork, meetups, and more.
+          .lordeeeee__text
+            %h2 Get involved
+            %p{:class => 'app-home-landing__contents__description'}
+              Jenkins wouldn't be Jenkins without its thousands of contributors. Every contribution matters: code, documentation, localization, blog posts, artwork, meetups, and more.
           %a.app-button.app-button--dark{:href => "participate"}
             %ion-icon{:name => "heart-outline"}
             Get involved
@@ -265,11 +271,11 @@ css:
     %div.app-container
       %div.app-home-section
         .lordeeeee
-          %h2
-            With thanks to
-          %p{:class => 'app-home-landing__contents__description'}
-            We thank the following organizations for their major commitments to
-            support the Jenkins project.
+          .lordeeeee__text
+            %h2 With thanks to
+            %p{:class => 'app-home-landing__contents__description'}
+              We thank the following organizations for their major commitments to
+              support the Jenkins project.
           %a.app-button.app-button--dark{:href => "/donate"}
             %ion-icon{:name => "heart-outline"}
             Support Jenkins
