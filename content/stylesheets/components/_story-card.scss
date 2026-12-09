@@ -1,6 +1,6 @@
 // A user story quote, shown as a slightly tilted paper card
 .app-story-card {
-  width: 360px;
+  width: Min(360px, 80vw);
   height: 440px;
   background-color: #f6f2e7;
   flex-shrink: 0;
