@@ -14,10 +14,8 @@
   text-decoration: none !important;
   scroll-snap-align: start;
   overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(0, 0, 40, 0.05),
-              0 40px 70px -40px rgba(0, 0, 40, 0.2),
-              inset 0 0 0 1px #fffcf3,
-              inset 0 0 50px #fffcf3;
+  // Like the buttons: top and bottom edges, a border sharing their outer pixel, and a small shadow
+  box-shadow: var(--control-edge), inset 0 0 0 1px var(--jenkins-border-color), var(--control-shadow);
   transition: 0.3s ease;
   font-size: 17px;
   color: #332a12 !important;
@@ -97,8 +95,5 @@
   // "Jenkins is the way" artwork card that leads the row
   &--featured {
     background: #fee093 url("/images/post-images/jenkins-is-the-way/jenkins-is-the-way.png") center no-repeat;
-    box-shadow: 0 0 0 1px rgba(0, 0, 40, 0.05),
-                0 40px 70px -40px rgba(0, 0, 40, 0.2),
-                inset 0 0 0 1px #fffcf3;
   }
 }
