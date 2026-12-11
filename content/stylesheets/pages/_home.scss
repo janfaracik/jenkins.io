@@ -133,16 +133,20 @@ body:has(.app-home-pane) {
   }
 
   .app-button {
+    --app-button-border-color: color-mix(in srgb, var(--color--secondary) 10%, transparent);
+
     font-size: 1.25rem;
-    padding: 0.5rem 1.25rem;
+    // The border is drawn as an inset shadow (below), so the padding makes up its 1px
+    padding: calc(0.5rem + 1px) calc(1.25rem + 1px);
     border-radius: 100px;
     --button-background: transparent !important;
     color: var(--text-color) !important;
     position: relative;
     z-index: 0;
     background-color: color-mix(in srgb, var(--color--secondary) 5%, transparent);
-    border: 1px solid color-mix(in srgb, var(--color--secondary) 10%, transparent);
-    box-shadow: inset 0 10px 10px color-mix(in srgb, white 1.5%, transparent), var(--control-shadow);
+    // Border and edge share the outermost pixel, so the edge reads as one crisp line, not a second one
+    border: none;
+    box-shadow: var(--control-edge), inset 0 0 0 1px var(--app-button-border-color), var(--control-shadow);
     text-box: cap alphabetic;
     gap: 0.5rem;
     white-space: nowrap;
@@ -160,8 +164,9 @@ body:has(.app-home-pane) {
 
   .app-button--dark {
     font-weight: 450;
+    --app-button-border-color: color-mix(in srgb, var(--color--secondary) 35%, transparent);
+
     background: transparent;
-    border: 1px solid color-mix(in srgb, var(--color--secondary) 35%, transparent);
     color: var(--color) !important;
     z-index: 1;
 

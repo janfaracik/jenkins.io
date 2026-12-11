@@ -1,10 +1,10 @@
-// A plugin with a gradient background and a screenshot bleeding off one corner.
-// Set --gradient-1 and --gradient-2 on the card to colour it.
+// A plugin with a solid colour background and a screenshot bleeding off one corner.
+// Set --card-color on the card; the text is a deep shade of the same hue.
 .app-plugin-card {
   position: relative;
   height: 350px;
-  background: linear-gradient(135deg, var(--gradient-1, gray), var(--gradient-2, gray));
-  color: oklch(from var(--gradient-1, gray) 35% c h) !important;
+  background: var(--card-color, gray);
+  color: oklch(from var(--card-color, gray) 32% calc(c * 2) h) !important;
   flex-shrink: 0;
   padding: 2rem;
   border-radius: 0.6875rem;
@@ -15,7 +15,7 @@
   text-decoration: none !important;
   scroll-snap-align: start;
   overflow: hidden;
-  box-shadow: 0 40px 70px -50px rgba(0, 0, 40, 0.4), inset 0 0 50px var(--gradient-1, gray);
+  box-shadow: var(--control-shadow);
   transition: 0.3s ease;
   font-size: 17px;
 
@@ -79,9 +79,9 @@
     scale: 1.01;
   }
 
-  // For dark gradients and screenshots of the dark theme
+  // For dark colours and screenshots of the dark theme
   &--dark {
-    color: oklch(from var(--gradient-1) 90% c h) !important;
+    color: oklch(from var(--card-color) 92% calc(c / 2) h) !important;
 
     .app-plugin-card__image {
       background: #0d0f13;
@@ -89,12 +89,13 @@
     }
   }
 
-  // Border drawn over the card's contents, matching the panes
+  // Border and top/bottom edges, drawn over the card's contents (so the screenshot can't hide
+  // them) and as inset shadows, so they share the outermost pixel like the buttons'
   &::after {
     content: "";
     position: absolute;
     inset: 0;
-    border: var(--jenkins-border);
+    box-shadow: var(--control-edge), inset 0 0 0 1px var(--jenkins-border-color);
     border-radius: inherit;
     pointer-events: none;
     z-index: 2;

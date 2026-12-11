@@ -78,10 +78,10 @@ css:
       description: "MIT-licensed and free forever, whether you run ten builds a day or ten thousand." }
   ]
   plugins = [
-    { id: "pipeline-graph-view", title: "Pipeline Graph View", description: "Pipeline Graph View makes it easy to view pipeline progress and structure.", icon: 'git-network-outline', gradient1: "#dff7e4", gradient2: "#c89aff" },
-    { id: "embeddable-build-status", title: "Embeddable Build Status", description: "This plugin provides customizable badges (similar to shields.io) to any website.", icon: 'shield-outline', gradient1: "#e6d9c9", gradient2: "#a57d73" },
-    { id: "dark-theme", title: "Dark Theme", description: "A sleek, modern look that's easy on the eyes.", icon: 'moon-outline', gradient1: "#3c516d", gradient2: "#171c23", dark: true },
-    { id: "credentials", title: "Credentials", description: "Credentials provides a secure place to store credentials.", icon: 'id-card-outline', gradient1: "#ffefae", gradient2: "#c51c2b" }
+    { id: "pipeline-graph-view", title: "Pipeline Graph View", description: "Pipeline Graph View makes it easy to view pipeline progress and structure.", icon: 'git-network-outline', color: "oklch(90% 0.06 295)" },
+    { id: "embeddable-build-status", title: "Embeddable Build Status", description: "This plugin provides customizable badges (similar to shields.io) to any website.", icon: 'shield-outline', color: "oklch(90% 0.06 155)" },
+    { id: "dark-theme", title: "Dark Theme", description: "A sleek, modern look that's easy on the eyes.", icon: 'moon-outline', color: "oklch(32% 0.04 255)", dark: true },
+    { id: "credentials", title: "Credentials", description: "Credentials provides a secure place to store credentials.", icon: 'id-card-outline', color: "oklch(90% 0.07 80)" }
   ]
 
 %div.app-home
@@ -219,7 +219,7 @@ css:
             %ion-icon{:name => "chevron-forward-outline"}
         .app-plugins
           - plugins.each do |plugin|
-            %a.app-plugin-card{:class => ("app-plugin-card--dark" if plugin[:dark]), :href => 'https://plugins.jenkins.io/' + plugin[:id] + '/', :style => '--gradient-1: ' + plugin[:gradient1] + '; --gradient-2: ' + plugin[:gradient2] + ';'}
+            %a.app-plugin-card{:class => ("app-plugin-card--dark" if plugin[:dark]), :href => 'https://plugins.jenkins.io/' + plugin[:id] + '/', :style => '--card-color: ' + plugin[:color] + ';'}
               .app-plugin-card__title
                 %ion-icon{:name => plugin[:icon]}
                 = plugin[:title]

@@ -23,6 +23,11 @@
   --app-pane-shadow: 0 2px 2px color-mix(in sRGB, var(--black, black) 4%, transparent);
 
   --control-shadow: 0 2px 2px color-mix(in srgb, black 2%, transparent);
+  // Crisp inner edges on controls: in light mode a dark line along the bottom, and a fainter one along the top;
+  // in dark mode a light line along the top, and a fainter one along the bottom
+  --control-edge:
+    inset 0 -1px 1px color-mix(in srgb, black 10%, transparent),
+    inset 0 1px 1px color-mix(in srgb, black 5%, transparent);
 
   --blue: color(display-p3 0.135 0.417 0.93);
   --brown: color(display-p3 0.63 0.518 0.359);
@@ -49,6 +54,9 @@
     --app-pane-background: color-mix(in oklch, black 0.5%, oklch(from oklch(from oklch(65.13% 0.1987 265) 98% 0.015 h) 0.205 0.016 h));
     --background: hsl(240, 15%, 10%);
     --color: hsl(240, 15%, 95%);
+    --control-edge:
+      inset 0 1px 1px color-mix(in srgb, white 10%, transparent),
+      inset 0 -1px 1px color-mix(in srgb, white 5%, transparent);
     --color--secondary: hsl(240, 20%, 70%);
 
     --blue: color(display-p3 0.205 0.538 1);
