@@ -1,0 +1,63 @@
+// Thanks last month's featured contributor. A small paper note, like the user story cards.
+.app-thank-you {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: Min(26rem, calc(100vw - 2rem));
+  margin-inline: auto;
+  padding: 1rem 1.5rem 1rem 1rem;
+  border-radius: 0.6875rem;
+  background-color: #f6f2e7;
+  color: #332a12;
+  // Like the buttons: top and bottom edges, a border sharing their outer pixel, and a small shadow
+  box-shadow: var(--control-edge), inset 0 0 0 1px var(--jenkins-border-color), var(--control-shadow);
+  rotate: -1deg;
+  text-align: left;
+
+  &__avatar {
+    flex-shrink: 0;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px color-mix(in srgb, #332a12 10%, transparent);
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  &__title {
+    font-family: Georgia, serif;
+    font-size: 1.125rem;
+    font-weight: bold;
+    line-height: 1.35;
+  }
+
+  &__description {
+    color: color-mix(in srgb, #332a12 70%, transparent);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 0.15em;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+}

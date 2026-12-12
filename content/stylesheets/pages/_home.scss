@@ -189,7 +189,8 @@ body:has(.app-home-pane) {
     text-box: cap alphabetic;
 
     span {
-      background-color: var(--accent-color);
+      // The link colour: the accent, lightened in dark mode so it reads on the dark background
+      background-color: var(--link-color);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       font-style: italic;
@@ -214,12 +215,17 @@ body:has(.app-home-pane) {
     display: flex;
     flex-direction: column;
     gap: 3rem;
+    // Above the logo's rays and dots, which spread across the whole hero
+    position: relative;
+    z-index: 1;
   }
 
   &__description {
     margin: 0;
     font-size: 1.25rem;
-    max-width: 750px;
+    // Narrow enough to run over three balanced lines
+    max-width: 26em;
+    text-wrap: balance;
     color: var(--color--secondary);
     line-height: 1.66;
     text-box: cap alphabetic;
@@ -229,6 +235,12 @@ body:has(.app-home-pane) {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem 1.5rem;
+
+    // The see-through "What's new" button blurs the rays and dots behind it
+    .app-button:not(.app-button--primary) {
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
   }
 
   &__logo {
@@ -275,7 +287,11 @@ body:has(.app-home-pane) {
       }
     }
 
+    // A grid of dots in the page's background colour over the rays, on a faint wash, both fading out with them
     &::after {
+      --app-hero-dot-color: var(--background);
+      --app-hero-wash: color-mix(in srgb, var(--color--secondary) 5%, transparent);
+
       content: "";
       position: absolute;
       top: 50%;
@@ -283,13 +299,14 @@ body:has(.app-home-pane) {
       translate: -50% -50%;
       width: 200vmax;
       height: 200vmax;
-      background: var(--color--secondary);
+      background:
+        radial-gradient(circle, var(--app-hero-dot-color) 1px, transparent 1.5px) center / 16px 16px,
+        var(--app-hero-wash);
       mask-image: radial-gradient(closest-side, #000 30%, transparent 75%);
-      opacity: 0.05;
       pointer-events: none;
 
       @media (prefers-color-scheme: dark) {
-        opacity: 0;
+        --app-hero-wash: transparent;
       }
     }
   }
@@ -361,7 +378,8 @@ body:has(.app-home-pane) {
     text-box: cap alphabetic;
 
     span {
-      background-color: var(--accent-color);
+      // The link colour: the accent, lightened in dark mode so it reads on the dark background
+      background-color: var(--link-color);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       font-style: italic;
@@ -382,7 +400,7 @@ body:has(.app-home-pane) {
 
 // Full-width, horizontally scrolling row of story cards that lines up with the container
 .app-stories {
-  $contentWidth: clamp(#{$app-tablet-breakpoint}, 85vw, 1600px);
+  $contentWidth: clamp(#{$app-tablet-breakpoint}, 85vw, 1300px);
   $containerPad: 1rem;
 
   display: flex;

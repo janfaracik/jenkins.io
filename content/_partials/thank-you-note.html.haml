@@ -1,29 +1,23 @@
 :ruby
   contributors = site.indexpage[:thank_you]
 
-.thank-you-block
-  .thank-you-box
-    .contributor-data
-      - contributors.each do |contributor|
-        .image-div
-          %img{ src: contributor['GH_HANDLE_AVATAR'], alt: "Avatar", width: "50", height: "50" }
+- # A paper note thanking last month's featured contributor, styled like the user story cards
+- contributors.each do |contributor|
+  :ruby
+    pull_requests = contributor['NBR_PR'].to_i
+    repositories = contributor['REPOSITORIES'].split
+    month = Date.parse(contributor['MONTH'] + "-01").strftime("%B %Y")
+    name = contributor['FULL_NAME'].to_s.strip.empty? ? contributor['GH_HANDLE'] : contributor['FULL_NAME']
+    repo_links = repositories.map { |repo| "<a href=\"https://github.com/#{repo}\">#{repo.split('/').last}</a>" }
+    # Join with serial commas: "a", "a and b", "a, b, and c"
+    repo_list = repo_links.size < 3 ? repo_links.join(' and ') : repo_links[0..-2].join(', ') + ', and ' + repo_links.last
 
-        .desc-div
-          %p
-            Thank you
-            %a{ href: contributor['GH_HANDLE_URL'] }=contributor['GH_HANDLE']
-          %p
-            for making
-            = contributor['NBR_PR']
-            pull request#{'s' if contributor['NBR_PR'].to_i > 1}
-          %p
-            to the
-            - contributor['REPOSITORIES'].split.each_with_index do |repo, index|
-              - repo_name = repo.split('/').last
-              - if index == contributor['REPOSITORIES'].split.size - 1
-                %a{ href: "https://github.com/#{repo}" }=repo_name
-              - unless index == contributor['REPOSITORIES'].split.size - 1
-                = succeed ',' do
-                  %a{ href: "https://github.com/#{repo}" }=repo_name
-          %p
-            repo#{'s' if contributor['REPOSITORIES'].split.size > 1} in #{Date.parse(contributor['MONTH'] + "-01").strftime("%B %Y")}!
+  .app-thank-you
+    %img.app-thank-you__avatar{ src: contributor['GH_HANDLE_AVATAR'], alt: "", width: "64", height: "64", loading: "lazy" }
+    .app-thank-you__text
+      %p.app-thank-you__title
+        Thank you,
+        = succeed '!' do
+          %a{ href: contributor['GH_HANDLE_URL'] }= name
+      %p.app-thank-you__description
+        = "#{pull_requests} pull request#{'s' if pull_requests != 1} to #{repo_list} in #{month}"
