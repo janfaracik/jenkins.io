@@ -1,9 +1,8 @@
 :root {
-  --background: hsl(212, 75%, 97%);
+  --background: hsl(212, 75%, 98%);
   --color: hsl(212, 100%, 15%);
   --color--secondary: hsl(212, 25%, 40%);
-  // The butler's suit, from the Jenkins logo
-  --accent-color: #335061;
+  --accent-color: var(--blue);
 
   --link-color: var(--accent-color);
   --link-color--hover: color-mix(in srgb, var(--link-color) 75%, var(--color));
@@ -53,12 +52,12 @@
   :root {
     --app-home-background: color-mix(in sRGB, oklch(from oklch(from oklch(65.13% 0.1987 265) 98% 0.015 h) 0.175 0.015 h), oklch(from oklch(from oklch(65.13% 0.1987 265) 98% 0.015 h) 0.7 0.03 h) 2.5%);
     --app-pane-background: color-mix(in oklch, black 0.5%, oklch(from oklch(from oklch(65.13% 0.1987 265) 98% 0.015 h) 0.205 0.016 h));
-    --background: hsl(240, 15%, 10%);
+    --background: hsl(240, 15%, 9%);
     --color: hsl(240, 15%, 95%);
     --control-edge:
       inset 0 1px 1px color-mix(in srgb, white 10%, transparent),
       inset 0 -1px 1px color-mix(in srgb, white 5%, transparent);
-    --color--secondary: hsl(240, 20%, 70%);
+    --color--secondary: hsl(240, 15%, 70%);
     // The suit's blue is too dark to read as text on the dark background, so links use a lighter shade of it
     --link-color: oklch(from var(--accent-color) 78% calc(c * 1.4) h);
 
