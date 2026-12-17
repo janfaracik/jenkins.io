@@ -76,7 +76,7 @@ body:has(.app-home-pane) {
     padding-block: 3rem;
   }
 
-  // Intro on the left, button on the right; on phones, the button goes underneath
+  // Intro on the left, button on the right, at every width
   .app-home-section__header {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -88,13 +88,7 @@ body:has(.app-home-pane) {
     }
 
     @media (max-width: $app-mobile-breakpoint) {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-
-      .app-button {
-        grid-column: 1;
-        justify-self: start;
-      }
+      gap: 1rem;
     }
   }
 
@@ -400,7 +394,7 @@ body:has(.app-home-pane) {
 
 // Full-width, horizontally scrolling row of story cards that lines up with the container
 .app-stories {
-  $contentWidth: clamp(#{$app-tablet-breakpoint}, 85vw, 1300px);
+  $contentWidth: clamp(#{$app-tablet-breakpoint}, 85vw, 1250px);
   $containerPad: 1rem;
 
   display: flex;
