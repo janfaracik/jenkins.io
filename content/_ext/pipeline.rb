@@ -14,7 +14,7 @@ Awestruct::Extensions::Pipeline.new do
 
   extension Awestruct::Extensions::Paginator.new(:posts,
                                                   '/blog/index',
-                                                  :per_page => 9)
+                                                  :per_page => 12)
 
   extension Awestruct::Extensions::Atomizer.new(:posts,
                                                 '/rss.xml',
@@ -31,7 +31,7 @@ Awestruct::Extensions::Pipeline.new do
   extension Awestruct::Extensions::Tagger.new(:posts,
                                               '/blog/index',
                                               '/blog/tags',
-                                              :per_page => 9)
+                                              :per_page => 12)
 
   extension JenkinsSitemap.new
 
@@ -46,7 +46,7 @@ Awestruct::Extensions::Pipeline.new do
 
   extension AuthorList.new(:posts,
                         '/blog/index',
-                        :per_page => 9)
+                        :per_page => 12)
 
   extension Awestruct::IBeams::HandbookExtension.new(:handbook,
                                                      File.expand_path(File.dirname(__FILE__) + '/../doc/book'))
@@ -60,7 +60,6 @@ Awestruct::Extensions::Pipeline.new do
   extension ChangelogReleases.new(:lts, 'changelog', 'stable')
   extension ChangelogReleases.new(:weekly, 'changelog', 'latest')
 
-  transformer VersionSwitcher.new
 
   extension Validator.new
 
@@ -68,7 +67,6 @@ Awestruct::Extensions::Pipeline.new do
   helper ActiveNav
   helper IdGenerator
   helper Authorship
-  helper Legacy
   helper AsciidocRender
   helper GetPlugins
 

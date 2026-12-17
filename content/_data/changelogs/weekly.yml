@@ -31154,10 +31154,10 @@
   # pull: 27223 (PR title: Update dependency org.jenkins-ci.plugins:credentials to v1511)
 
   - version: '2.578'
-    date: 2026-08-17
+    date: 2026-08-18
     changes: []
   - version: '2.579'
-    date: 2026-08-23
+    date: 2026-08-25
     banner: >
       <strong>Apache Commons Lang 2 removed from Jenkins core</strong>
       <p>The Apache Commons Lang 2.6 library has been removed from Jenkins core.
@@ -31305,7 +31305,7 @@
             title: security advisory
 
   - version: '2.581'
-    date: 2026-09-07
+    date: 2026-09-08
     changes:
       - type: bug
         category: regression
@@ -31372,7 +31372,7 @@
   # pull: 27357 (PR title: Update dependency org.jenkins-ci:winstone to v8.1050.veb_a_0d2124285)
 
   - version: '2.582'
-    date: 2026-09-12
+    date: 2026-09-15
     changes:
       - type: rfe
         category: rfe
@@ -31408,7 +31408,7 @@
   # pull: 27376 (PR title: Update dawidd6/action-send-mail action to v21)
 
   - version: '2.583'
-    date: 2026-09-21
+    date: 2026-09-22
     changes:
       - type: rfe
         category: rfe
@@ -31464,7 +31464,7 @@
   # pull: 27420 (PR title: Update babel monorepo to v8.0.6)
 
   - version: '2.584'
-    date: 2026-09-28
+    date: 2026-09-29
     changes:
       - type: rfe
         category: developer
@@ -31531,6 +31531,1186 @@
   # pull: 27442 (PR title: Update dependency org.jenkins-ci.plugins:junit to v1431)
   # pull: 27444 (PR title: Update dependency prettier to v3.9.9)
   # pull: 27449 (PR title: Update dependency vite to v8.3.1)
+
+  - version: '2.585'
+    date: 2026-10-06
+    changes:
+      - type: major rfe
+        category: major rfe
+        pull: 27380
+        authors:
+          - janfaracik
+          - MarkEWaite
+        pr_title: Standardise experimental Jenkins pages, make the side panel 
+          independently scrollable + make the build bar sticky
+        message: |-
+          Standardise experimental Jenkins pages, make the side panel independently scrollable, and make the build bar sticky.
+      - type: major rfe
+        category: major rfe
+        pull: 26999
+        authors:
+          - janfaracik
+        pr_title: Enable new Manage Jenkins UI by default
+        message: |-
+          Enable new Manage Jenkins UI by default.
+      - type: rfe
+        category: rfe
+        pull: 27471
+        authors:
+          - mawinter69
+          - MarkEWaite
+        pr_title: Show cloud displayname instead of name
+        message: |-
+          Use display name for clouds
+      - type: rfe
+        category: rfe
+        pull: 27408
+        authors:
+          - janfaracik
+        pr_title: Add filtering to experimental Job page
+        message: |-
+          Add filtering to experimental Job page
+      - type: rfe
+        category: rfe
+        pull: 27058
+        issue: 75944
+        authors:
+          - AbdelHamdyGhanem
+        pr_title: "[JENKINS-75944] Clarify the RequirePOST warning page"
+        message: |-
+          Improve the phrasing of the warning message provided with a POST request.
+      - type: rfe
+        category: rfe
+        pull: 26170
+        authors:
+          - dmitrykinakh
+          - daniel-beck
+        pr_title: Update Ukrainian translation for browser reload message
+        message: |-
+          Update Ukrainian translation for browser reload message.
+      - type: bug
+        category: bug
+        pull: 27032
+        authors:
+          - thswlsqls
+        pr_title: Fix sortable date column ordering for 12 AM (midnight) times
+        message: |-
+          Fix sortable date column ordering so 12 AM (midnight) times sort before later morning times.
+      - type: bug
+        category: bug
+        pull: 27474
+        authors:
+          - QuantumTandorisa
+        pr_title: Fix missing return after sendError in doDoFingerprintCheck
+        message: |-
+          Fix <code>IllegalStateException</code> in the fingerprint check when the CSRF crumb is invalid.
+      - type: bug
+        category: bug
+        pull: 27387
+        authors:
+          - thswlsqls
+          - timja
+        pr_title: Fix missing badges on header dropdown menu items
+        message: |-
+          Fix missing badges on header dropdown menu items, such as the API token expiration badge on the user "Security" entry.
+      - type: bug
+        category: bug
+        pull: 27483
+        authors:
+          - mawinter69
+          - timja
+        pr_title: Fix missing `New Item` button in new dashboard view
+        message: |-
+          Fix missing <code>New Item</code> button in new dashboard view.
+
+  # pull: 27389 (PR title: Update dependency org.jenkins-ci:jenkins to v2.1413.v65a_1fb_5a_dd02)
+  # pull: 27454 (PR title: Update dependency postcss-preset-env to v11.5.4)
+  # pull: 27455 (PR title: Update dependency vitest to v5.0.2)
+  # pull: 27456 (PR title: Update mina-sshd.version to v2.20.0)
+  # pull: 27459 (PR title: Update dependency com.google.guava:guava to v33.7.2-jre)
+  # pull: 27460 (PR title: Use same file name template for LTS asset upload as for weekly)
+  # pull: 27462 (PR title: Lock file maintenance)
+  # pull: 27464 (PR title: Adapt OS EOL test for Ubuntu 22.04)
+  # pull: 27468 (PR title: Update release-drafter/release-drafter action to v7.9.0)
+  # pull: 27470 (PR title: Use LOGGER instead of System.out in doSimulateOutOfMemory)
+  # pull: 27473 (PR title: Update dependency sass to v1.105.1)
+  # pull: 27478 (PR title: Update dependency vitest to v5.0.3)
+  # pull: 27479 (PR title: Update dependency org.jenkins-ci.plugins:junit to v1432)
+  # pull: 27487 (PR title: Update dependency postcss-preset-env to v11.5.5)
+  # pull: 27489 (PR title: Update dependency globals to v17.13.0)
+  # pull: 27490 (PR title: Update dependency stylelint to v17.16.0)
+  # pull: 27491 (PR title: Fix sidepanel search padding)
+
+  - version: '2.586'
+    date: 2026-10-13
+    changes:
+      - type: rfe
+        category: rfe
+        pull: 27527
+        authors:
+          - janfaracik
+          - timja
+        pr_title: Standardise shadows and focus rings for controls
+        message: |-
+          Standardise shadows and focus rings for controls.
+      - type: rfe
+        category: rfe
+        pull: 27529
+        authors:
+          - janfaracik
+        pr_title: Remove Manage Jenkins breadcrumb menu
+        message: |-
+          Remove Manage Jenkins breadcrumb menu.
+      - type: rfe
+        category: rfe
+        pull: 27526
+        authors:
+          - janfaracik
+        pr_title: Update User settings pages interface
+        message: |-
+          Update User account pages interface.
+      - type: rfe
+        category: rfe
+        pull: 27499
+        authors:
+          - Somesh-coding
+        pr_title: Warn about unsafe authorization strategy
+        message: |-
+          Warn administrators when using an authorization strategy that grants full administrative access to all authenticated users.
+      - type: rfe
+        category: rfe
+        pull: 27500
+        authors:
+          - jglick
+        pr_title: Log stack traces for `OldDataMonitor.report` on `Run`
+        message: |-
+          When portions of historical build records could not be loaded from disk, print diagnostic information to the system log.
+      - type: bug
+        category: bug
+        pull: 27167
+        issue: 62218
+        authors:
+          - Racknaraock
+        pr_title: Propagate readOnlyMode into all dropdownDescriptorSelector 
+          fragments in core
+        message: |-
+          Fix several <code>dropdownDescriptorSelector</code>based configuration fields (SCM Checkout Strategy on Job pages, agent launch method/retention strategy, Maven settings providers, fingerprint storage engine, discardoldbuilds strategy, views tab bar, crumb issuer, password complexity rule, Security Realm/Authorization/Markup Formatter on the Security page) not respecting readonly mode for viewers with <code>Item.EXTENDED_READ</code>/<code>Overall.SYSTEM_READ</code>.
+      - type: bug
+        category: bug
+        pull: 27497
+        authors:
+          - thswlsqls
+        pr_title: Use Locale.ROOT for case-insensitive matching in 
+          CollectionSearchIndex
+        message: |-
+          Fix case insensitive search suggestions missing items when the JVM default locale is Turkish or Azerbaijani.
+      - type: bug
+        category: bug
+        pull: 27065
+        issue: 75310
+        authors:
+          - U-S-jun
+        pr_title: "[JENKINS-75310] Fix log recorder level updates"
+        message: |-
+          Apply less verbose custom log recorder levels without retaining stale controller logger state.
+      - type: bug
+        category: bug
+        pull: 26668
+        authors:
+          - zbynek
+        pr_title: Limit dialog width to 100% of visible area
+        message: |-
+          Limit dialog width to visible area for better small screen support.
+
+  # pull: 27340 (PR title: Add support for `hudson.model.Failure` in CLI error output)
+  # pull: 27488 (PR title: Update dependency vite to v8.3.2)
+  # pull: 27493 (PR title: Update dependency io.jenkins.plugins:commons-lang3-api to v3.21.0-122.v6a_ea_4fd34049)
+  # pull: 27506 (PR title: Use Jetty 12.1.14 from Winstone and Stapler updates)
+  # pull: 27507 (PR title: Use ASM 9.11 to silence security scanners)
+  # pull: 27510 (PR title: Update dependency handlebars to v4.7.10)
+  # pull: 27511 (PR title: Run ATH tests on Java 25 in CI)
+  # pull: 27512 (PR title: Update dependency jsdom to v30.1.2)
+  # pull: 27513 (PR title: Update dependency org.jenkins-ci.plugins:bouncycastle-api to v2.30.1.86.1-306.vfc711fa_36d5f)
+  # pull: 27514 (PR title: Update dependency postcss to v8.5.29)
+  # pull: 27515 (PR title: Update dependency vite to v8.3.3)
+  # pull: 27516 (PR title: Update dependency eslint to v10.12.0 - autoclosed)
+  # pull: 27517 (PR title: Update dependency io.jenkins.plugins:caffeine-api to v3.3.0-210.v71b_2985ce530)
+  # pull: 27518 (PR title: Update dependency postcss-preset-env to v11.6.1)
+  # pull: 27519 (PR title: Update release-drafter/release-drafter action to v7.10.0)
+  # pull: 27521 (PR title: Update dependency org.jenkins-ci.plugins:script-security to v1433)
+  # pull: 27522 (PR title: Update actions/upload-artifact action to v7.0.2)
+  # pull: 27523 (PR title: Clean up obsolete Java version checks in tests)
+  # pull: 27524 (PR title: Update babel monorepo to v8.0.7)
+  # pull: 27525 (PR title: Update dependency org.jenkins-ci.plugins:junit to v1437)
+  # pull: 27528 (PR title: Lock file maintenance)
+  # pull: 27530 (PR title: Update dependency commons-codec:commons-codec to v1.23.0)
+  # pull: 27534 (PR title: Update actions/create-github-app-token action to v3.3.0)
+
+  - version: '2.587'
+    date: 2026-10-20
+    changes:
+      - type: bug
+        category: regression
+        pull: 27424
+        authors:
+          - nebezpechnoste
+          - krisstern
+        pr_title: Keep ANSI colours in the live console after a pause in output
+        message: |-
+          Keep ANSI colours in the live console of freestyle builds after a pause in output.
+      - type: bug
+        category: bug
+        pull: 27556
+        authors:
+          - NUAAwqy
+        pr_title: Clarify quiet-down -block help text regarding Pipeline jobs
+        message: |-
+          Clarify that the <code>block</code> option of the <code>quietdown</code> CLI command does not wait for running Pipeline jobs
+      - type: bug
+        category: bug
+        pull: 27428
+        authors:
+          - Kanhaiya76618
+        pr_title: Canonicalize cached label expressions to share load statistics
+        message: |-
+          Canonicalize cached label expressions so whitespace variants share the same Label instance and load statistics.
+      - type: bug
+        category: bug
+        pull: 26818
+        authors:
+          - Anexus5919
+        pr_title: 'fix(ui): show concise error on form field validation failure during
+          page load'
+        message: |-
+          Show the concise form field validation error message instead of a full error page when a validation check fails during initial page load.
+      - type: bug
+        category: bug
+        pull: 26690
+        authors:
+          - donhui
+        pr_title: Match job names in global search suggestions
+        message: |-
+          Match global job search suggestions against both job names and display names.
+      - type: bug
+        category: bug
+        pull: 27542
+        authors:
+          - MarkEWaite
+        pr_title: Revert "Update dependency commons-codec:commons-codec to 
+          v1.23.0"
+        message: |-
+          Revert to Apache Commons Codec 1.22.1 to fix a decoding regression (regression in 2.586).
+
+  - version: "2.588"
+    date: 2026-10-28
+    changes:
+      - type: security
+        message: Important security fixes.
+        references:
+          - url: /security/advisory/2026-10-28/
+            title: security advisory
+
+  # pull: 27533 (PR title: Update dependency org.jenkins-ci.plugins:bouncycastle-api to v2.30.1.86.2-310.v4655f6742752)
+  # pull: 27535 (PR title: Update dependency prettier to v3.9.10)
+  # pull: 27536 (PR title: Update dependency org.jenkins-ci.plugins:credentials to v1514)
+  # pull: 27537 (PR title: Update dependency org.jenkins-ci.plugins:junit to v1438)
+  # pull: 27547 (PR title: Update dependency vitest to v5.0.4)
+  # pull: 27548 (PR title: Update dependency io.jenkins.plugins:plugin-util-api to v7.1403.vd380b_c42e90c)
+  # pull: 27549 (PR title: Update Node.js to v24.22.0)
+  # pull: 27550 (PR title: Update dependency io.jenkins.plugins:design-library to v483)
+  # pull: 27551 (PR title: Update dependency org.jenkins-ci.plugins:junit to v1442)
+  # pull: 27552 (PR title: Update dependency org.jenkins-ci.plugins:script-security to v1436)
+  # pull: 27554 (PR title: Update dependency postcss to v8.5.30)
+  # pull: 27557 (PR title: Fix ArtifactArchiver javadoc: patterns must be comma-separated)
+  # pull: 27563 (PR title: Update dependency org.ow2.asm:asm to v9.11.1)
+  # pull: 27564 (PR title: Update dependency jsdom to v30.1.3)
+  # pull: 27566 (PR title: Update dependency vitest to v5.0.5)
+
+  - version: '2.589'
+    date: 2026-11-03
+    changes:
+      - type: rfe
+        category: rfe
+        pull: 27644
+        authors:
+          - timja
+        pr_title: Convert six Groovy configuration views to Jelly
+        message: |-
+          Reduce the memory a user session holds after viewing the Security page.
+      - type: rfe
+        category: rfe
+        pull: 27508
+        authors:
+          - janfaracik
+        pr_title: Extend Experimental Job UI Builds list with plugin support
+        message: |-
+          Extend Experimental Job UI Builds list with plugin support
+      - type: rfe
+        category: rfe
+        pull: 9137
+        issue: 70822
+        authors:
+          - timja
+        pr_title: "[JENKINS-70822] Improve plugin manager search"
+        message: |-
+          Plugin manager search is improved
+
+  # pull: 27633 (PR title: Fix ci build after security release)
+  # pull: 27640 (PR title: Update jenkins/ath Docker tag to v6787)
+
+  - version: '2.590'
+    date: 2026-11-10
+    changes:
+      - type: rfe
+        category: developer
+        pull: 27584
+        authors:
+          - jglick
+        pr_title: Deprecated `AbstractTopLevelItem`
+        message: |-
+          Deprecated <code>AbstractTopLevelItem</code>.
+      - type: rfe
+        category: rfe
+        pull: 27709
+        authors:
+          - janfaracik
+        pr_title: Make the side panel collapsible on mobile
+        message: |-
+          Make the side panel collapsible on mobile
+      - type: rfe
+        category: rfe
+        pull: 27708
+        authors:
+          - janfaracik
+        pr_title: Refine page frame and experimental UI on mobile
+        message: |-
+          Refine page frame and experimental UI on mobile
+      - type: rfe
+        category: rfe
+        pull: 26617
+        authors:
+          - StefanSpieker
+        pr_title: Remove up-for-adoption source code management plugins from 
+          wizard
+        message: |-
+          Remove _up for adoption_ Source Code Management plugins from wizard (clearcase, cvs and repo)
+      - type: rfe
+        category: rfe
+        pull: 27636
+        authors:
+          - timja
+        pr_title: Stop using progressive rendering for build history
+        message: |-
+          Load the build history of views, users and agents, and the Build Time Trend page, 50 builds at a time with a "Show older builds" button instead of streaming up to 1000 builds.
+      - type: bug
+        category: bug
+        pull: 27697
+        authors:
+          - uhafner
+        pr_title: Highlight build tab while one of its subpages is shown
+        message: |-
+          Highlight the selected tab in the new build page layout when a subpage of the tab is shown.
+      - type: bug
+        category: bug
+        pull: 27656
+        authors:
+          - NUAAwqy
+        pr_title: 'Fix offline-node -m usage text: the command takes the node offline,
+          does not disconnect it'
+        message: |-
+          Fix the <code>offlinenode</code> CLI <code>m</code> option usage text to describe recording the reason for taking the node offline.
+      - type: bug
+        category: bug
+        pull: 27655
+        authors:
+          - NUAAwqy
+        pr_title: 'Fix CLI usage text: connect-node and disconnect-node do not support
+          comma-separated lists'
+        message: |-
+          Fix the <code>connectnode</code> and <code>disconnectnode</code> CLI usage text to no longer claim that commaseparated agent name lists are supported.
+      - type: bug
+        category: bug
+        pull: 27592
+        authors:
+          - Rauneet-coder
+        pr_title: Fix synchronization markers spanning output writes
+        message: |-
+          Fix an exception when buildoutput synchronization markers span multiple writes.
+      - type: bug
+        category: bug
+        pull: 27504
+        authors:
+          - thswlsqls
+        pr_title: Ignore stale autocomplete suggestions after input changes or 
+          focus leaves
+        message: |-
+          Do not show outdated autocomplete suggestions after the input changes or the field loses focus.
+
+  # pull: 27567 (PR title: Update dependency sass to v1.107.1)
+  # pull: 27568 (PR title: Update dependency webpack to v5.112.2)
+  # pull: 27573 (PR title: Update repeatableDeleteButton doc in repeatableProperty)
+  # pull: 27581 (PR title: Update dependency io.jenkins.plugins:caffeine-api to v3.3.1-214.v18eb_56b_34920)
+  # pull: 27582 (PR title: Update dependency eslint to v10.14.0)
+  # pull: 27589 (PR title: Update dependency postcss to v8.5.32)
+  # pull: 27590 (PR title: Update Node.js to v24.22.2)
+  # pull: 27593 (PR title: Update dependency org.springframework:spring-framework-bom to v7.0.10)
+  # pull: 27594 (PR title: Update dependency org.springframework.security:spring-security-bom to v7.1.2)
+  # pull: 27596 (PR title: Update dependency org.jenkins-ci.plugins.workflow:workflow-api to v1429)
+  # pull: 27601 (PR title: Improve Resource Root URL docs)
+  # pull: 27606 (PR title: Update dependency vite to v8.3.5)
+  # pull: 27608 (PR title: Update dependency org.jenkins-ci.main:remoting to v3395)
+  # pull: 27619 (PR title: Update babel monorepo to v8.1.0)
+  # pull: 27620 (PR title: Update dependency org.jacoco:jacoco-maven-plugin to v0.8.16)
+  # pull: 27621 (PR title: Update dependency org.jenkins-ci.plugins.workflow:workflow-support to v1028)
+  # pull: 27628 (PR title: Use Open Test Reporting for realtime test results)
+  # pull: 27638 (PR title: Update dependency org.jenkins-ci.plugins:cloudbees-folder to v6.1107.v31f8955765c8)
+  # pull: 27647 (PR title: Update dependency sass-loader to v17.1.0)
+  # pull: 27651 (PR title: Update dependency com.puppycrawl.tools:checkstyle to v14.4.0)
+  # pull: 27652 (PR title: Update dawidd6/action-send-mail action to v24)
+  # pull: 27653 (PR title: Lock file maintenance)
+  # pull: 27657 (PR title: Update dependency postcss-preset-env to v11.6.2)
+  # pull: 27682 (PR title: Update dependency webpack-cli to v7.3.1)
+  # pull: 27683 (PR title: Update dependency com.google.guava:guava to v33.8.0)
+  # pull: 27688 (PR title: Update jenkins/ath Docker tag to v6794)
+  # pull: 27689 (PR title: Update dependency globals to v17.14.0)
+  # pull: 27692 (PR title: Fill in since annotations)
+  # pull: 27699 (PR title: Fix vacuous testFailedRunnableResetsContext in SecurityContextExecutorServiceTest)
+  # pull: 27701 (PR title: Update softprops/action-gh-release action to v3.0.4)
+  # pull: 27702 (PR title: Update dependency vitest to v5.1.0)
+  # pull: 27710 (PR title: Fix cancel job showing when no permission on new build page)
+  # pull: 27711 (PR title: Update dependency io.jenkins.plugins:design-library to v496)
+  # pull: 27712 (PR title: Update jenkins/ath Docker tag to v6799)
+  # pull: 27713 (PR title: Update dependency vite to v8.3.6)
+  # pull: 27715 (PR title: Update dependency jsdom to v31)
+  # pull: 27716 (PR title: Update stapler.version to v2127)
+  # pull: 27717 (PR title: Update dependency sass to v1.108.0)
+  # pull: 27723 (PR title: Update peter-evans/create-pull-request action to v8.1.2)
+
+  - version: '2.591'
+    date: 2026-11-17
+    changes:
+      - type: major rfe
+        category: major rfe
+        pull: 27727
+        authors:
+          - daniel-beck
+        pr_title: Enable CSP by default
+        message: |-
+          Enforce Content Security Policy on the Jenkins UI (available since 2.539) by default.
+      - type: rfe
+        category: rfe
+        pull: 27767
+        authors:
+          - sghill
+        pr_title: Implement AlwaysIterate on RunList
+        message: |-
+          Support ranged API requests on <code>allBuilds</code> without loading all builds
+      - type: rfe
+        category: rfe
+        pull: 27786
+        authors:
+          - janfaracik
+        pr_title: Show Rename at the top of the experimental job UI actions menu
+        message: |-
+          Show Rename at the top of the experimental job UI actions menu
+      - type: rfe
+        category: rfe
+        pull: 27773
+        authors:
+          - janfaracik
+        pr_title: Show the Cancel button on running builds in the experimental 
+          job UI
+        message: |-
+          Show the Cancel button on running builds in the experimental job UI.
+      - type: rfe
+        category: rfe
+        pull: 27761
+        authors:
+          - janfaracik
+          - krisstern
+        pr_title: Tidy up breadcrumbs and their menus
+        message: |-
+          Tidy up breadcrumbs and their menus
+      - type: rfe
+        category: rfe
+        pull: 27760
+        authors:
+          - thswlsqls
+        pr_title: Fix pt_BR and zh_TW help for the List View regular expression 
+          filter
+        message: |-
+          Fix incorrect Brazilian Portuguese and Traditional Chinese help for the List View regular expression filter.
+      - type: rfe
+        category: rfe
+        pull: 27714
+        authors:
+          - timja
+        pr_title: Keep the current tab when following an upstream cause link
+        message: |-
+          Keep the current tab when following the upstream cause link of a build.
+           Fix the upstream cause link for a deleted upstream build.
+      - type: rfe
+        category: rfe
+        pull: 27735
+        authors:
+          - ityashag
+        pr_title: Show values and apostrophes in translated messages
+        message: |-
+          Show values and apostrophes in translated messages that displayed <code>{0}</code> or dropped the apostrophe.
+      - type: rfe
+        category: rfe
+        pull: 27580
+        authors:
+          - gbhat618
+        pr_title: Add new wrapper api methods to return null for get item apis
+        message: |-
+          Add nonthrowing <code>getItemOrNull</code> and <code>getItemByFullNameOrNull</code> lookups that return <code>null</code> instead of throwing <code>AccessDeniedException</code> when a user has <code>DISCOVER</code> but not <code>READ</code> on the item.
+      - type: rfe
+        category: rfe
+        pull: 27538
+        authors:
+          - janfaracik
+        pr_title: Improve experimental Run UI navigation controls
+        message: |-
+          Improve experimental Run UI navigation controls
+      - type: rfe
+        category: developer
+        pull: 27672
+        issue: 49202
+        authors:
+          - kpunia306
+          - MarkEWaite
+        pr_title: "[JENKINS-49202] Expose ChangeLogSet.Entry#getComment"
+        message: |-
+          Expose <code>getComment()</code> in <code>ChangeLogSet.Entry</code> to provide access to the full commit message.
+      - type: bug
+        category: regression
+        pull: 27778
+        authors:
+          - ashwinigr-cse
+        pr_title: Fix Bootstrap modal stacking with sticky sidebar
+        message: |-
+          Restore interaction with Bootstrap modal dialogs on pages using the sticky sidebar layout.
+      - type: bug
+        category: regression
+        pull: 27755
+        authors:
+          - dineshsuthar123
+        pr_title: Prevent mobile sidebar state from blocking desktop clicks
+        message: |-
+          Preserve the first desktop action after resizing an expanded mobile sidebar, and reset its disclosure state when leaving mobile. And, keep the sidebar toggles working when behaviors are reapplied.
+      - type: bug
+        category: bug
+        pull: 27785
+        authors:
+          - janfaracik
+        pr_title: Fix offset icons in experimental Dashboard UI
+        message: |-
+          Fix offset icons in experimental Dashboard UI
+      - type: bug
+        category: bug
+        pull: 27781
+        authors:
+          - thswlsqls
+        pr_title: Fix CLI usage text claiming list-changes and set-build-* build
+          or delete
+        message: |-
+          Fix CLI help text that said <code>listchanges</code> deletes builds and <code>setbuilddescription</code> and <code>setbuilddisplayname</code> build the job.
+      - type: bug
+        category: bug
+        pull: 27707
+        authors:
+          - mikecirioli
+        pr_title: Guard build-number assignment with a dedicated lock instead of
+          the job's monitor
+        message: |-
+          Add guard to buildnumber assignment with a dedicated lock instead of the job's monitor
+      - type: bug
+        category: bug
+        pull: 27706
+        authors:
+          - mikecirioli
+        pr_title: Avoid deadlock between disabling/deleting a project and queue 
+          maintenance
+        message: |-
+          Avoid instances of deadlock between the disabling/deleting of a project and queue maintenance
+      - type: bug
+        category: bug
+        pull: 27680
+        authors:
+          - esidh1998
+        pr_title: Exclude installed plugin updates from the update badge
+        message: |-
+          Exclude successfully installed plugin updates awaiting restart from the update badge.
+      - type: bug
+        category: bug
+        pull: 26321
+        authors:
+          - SalmanDeveloperz
+          - timja
+        pr_title: Add ARIA roles to Tippy dropdowns for screen reader support
+        message: |-
+          Improve screen reader support for dropdown menus
+      - type: bug
+        category: bug
+        pull: 27725
+        authors:
+          - janfaracik
+        pr_title: Fix split buttons in dropdown menus
+        message: |-
+          Fix the layout of split buttons (e.g. Replay) in dropdown menus.
+      - type: bug
+        category: bug
+        pull: 27598
+        authors:
+          - ollehu
+          - MarkEWaite
+        pr_title: Fix button label when reopening a newly created API token
+        message: |-
+          Fix button label when reopening a newly created API token
+
+  # pull: 27681 (PR title: Update dependency hotkeys-js to v3.13.15)
+  # pull: 27694 (PR title: Enable the multi-token Plugin Manager search test on Windows)
+  # pull: 27730 (PR title: Update dependency sass to v1.108.1)
+  # pull: 27731 (PR title: Update peter-evans/create-pull-request action to v8.1.3)
+  # pull: 27732 (PR title: Update dependency org.jenkins-ci.plugins:junit to v1462)
+  # pull: 27738 (PR title: Fix broken fingerprints link in "Keep the build logs of dependencies" help)
+  # pull: 27741 (PR title: Update dependency vite to v8.3.7)
+  # pull: 27742 (PR title: Update Node.js to v24.22.3)
+  # pull: 27743 (PR title: Update dependency org.bouncycastle:bcprov-jdk18on to v1.87)
+  # pull: 27744 (PR title: Update dependency io.jenkins.plugins:design-library to v497)
+  # pull: 27746 (PR title: Fill in since annotations)
+  # pull: 27750 (PR title: Update dependency org.jenkins-ci.plugins.workflow:workflow-support to v1035)
+  # pull: 27751 (PR title: Update dependency org.jenkins-ci:winstone to v8.1055.v194fede4b_064)
+  # pull: 27753 (PR title: Update stapler.version to v2128)
+  # pull: 27762 (PR title: Update dependency sass to v1.108.2)
+  # pull: 27765 (PR title: Update dependency prettier to v3.10.1)
+  # pull: 27768 (PR title: Update dependency @babel/core to v8.1.2)
+  # pull: 27769 (PR title: Update release-drafter/release-drafter action to v7.11.0)
+  # pull: 27774 (PR title: Update dependency org.jenkins-ci.plugins:junit to v1463)
+  # pull: 27775 (PR title: Update stapler.version to v2129)
+  # pull: 27788 (PR title: Update dependency jsdom to v31.0.1)
+
+  - version: '2.592'
+    date: 2026-11-24
+    changes:
+      - type: rfe
+        category: rfe
+        pull: 27844
+        authors:
+          - timja
+        pr_title: Add a Recent tab to the experimental dashboard home page
+        message: |-
+          Experimental dashboard: add a Recent tab with running, queued and recently finished builds.
+      - type: rfe
+        category: rfe
+        pull: 27827
+        authors:
+          - janfaracik
+        pr_title: Remove jQuery, Handlebars, and window-handle from the shared 
+          vendors bundle
+        message: |-
+          Remove jQuery, Handlebars, and window-handle from the shared vendors bundle.
+      - type: rfe
+        category: rfe
+        pull: 27843
+        authors:
+          - timja
+        pr_title: Add an experimental dashboard home page with a paginated All 
+          tab
+        message: |-
+          Experimental dashboard: add a home page that loads items as you scroll, with search across folders.
+      - type: rfe
+        category: rfe
+        pull: 27802
+        authors:
+          - janfaracik
+        pr_title: Adopt App Bar API in experimental Dashboard UI
+        message: |-
+          Adopt App Bar API in experimental Dashboard UI.
+      - type: rfe
+        category: rfe
+        pull: 27763
+        authors:
+          - mawinter69
+        pr_title: Render Timeseries for load statistics and memory usage as 
+          theme aware inline svg
+        message: |-
+          Render Timeseries for load statistics and memory usage as theme aware inline svg.
+      - type: rfe
+        category: rfe
+        pull: 26587
+        authors:
+          - mawinter69
+          - krisstern
+          - MarkEWaite
+        pr_title: Add experimental agent page UI
+        message: |-
+          Add experimental agent page UI.
+      - type: rfe
+        category: rfe
+        pull: 27801
+        authors:
+          - janfaracik
+        pr_title: Show live-updating build times
+        message: |-
+          Show live-updating build times.
+      - type: rfe
+        category: developer
+        pull: 27793
+        authors:
+          - sghill
+        pr_title: Improve nullability annotations for Actionable, Job
+        message: |-
+          Improve CheckForNull coverage in Actionable and Job classes.
+      - type: bug
+        category: bug
+        pull: 27832
+        authors:
+          - adarshomrey
+        pr_title: Fix job name combobox decoration flickering on hover
+        message: |-
+          Fix job name combobox decoration flickering on hover.
+      - type: bug
+        category: bug
+        pull: 27826
+        authors:
+          - bardrop
+        pr_title: Fix glued words, lookalike letters and broken HTML in 
+          translations
+        message: |-
+          Fix words that run together, Latin letters in Cyrillic words, and broken HTML in several translations.
+      - type: bug
+        category: bug
+        pull: 27821
+        authors:
+          - mohitmishra786
+        pr_title: Set page title on the build's Recorded Fingerprints page
+        message: |-
+          Show the build name in the page title of the "Recorded Fingerprints" page.
+      - type: bug
+        category: bug
+        pull: 27807
+        authors:
+          - janfaracik
+        pr_title: Hide Rename in the experimental job UI when the user cannot 
+          rename
+        message: |-
+          Hide Rename in the experimental job UI when the user cannot rename.
+      - type: bug
+        category: bug
+        pull: 27805
+        authors:
+          - user-Param
+        pr_title: Use setStatus instead of sendError for successful HTTP 204 job
+          description updates
+        message: |-
+          Use <code>setStatus</code> instead of <code>sendError</code> for successful HTTP 204 job description updates.
+      - type: bug
+        category: bug
+        pull: 27796
+        issue: 75928
+        authors:
+          - 0z5a
+        pr_title: Trim whitespace around comma-separated globs in default 
+          `VirtualFile.list`
+        message: |-
+          Accept whitespace around commas in include and exclude patterns when listing artifacts stored by artifact managers that use the default <code>VirtualFile</code> listing, such as Artifact Manager on S3.
+
+  # pull: 27789 (PR title: Update dependency stylelint-config-standard-scss to v18)
+  # pull: 27797 (PR title: Update dependency postcss to v8.5.33)
+  # pull: 27798 (PR title: Update dependency eslint to v10.15.0)
+  # pull: 27808 (PR title: Re-enable PreventRoutingTest getTargetNull test)
+  # pull: 27809 (PR title: Allow a wider range of times in FormFieldValidatorTest)
+  # pull: 27813 (PR title: Update actions/create-github-app-token action to v3.4.0)
+  # pull: 27814 (PR title: Update dependency org.jenkins-ci.main:remoting to v3396)
+  # pull: 27815 (PR title: Update dependency org.jenkins-ci.plugins:junit to v1464)
+  # pull: 27819 (PR title: Fill in since annotations)
+  # pull: 27823 (PR title: chore(pipeline): use default Maven local repo path)
+  # pull: 27825 (PR title: Remove duplicated "Dismiss" button from CSP recommendation message)
+  # pull: 27833 (PR title: Update dependency org.jenkins-ci.plugins:junit to v1465)
+  # pull: 27834 (PR title: Update dependency postcss-preset-env to v11.6.3)
+  # pull: 27835 (PR title: Update dependency vitest to v5.1.1)
+  # pull: 27836 (PR title: Update dependency jquery to v4.1.0)
+  # pull: 27837 (PR title: Update dependency org.springframework:spring-framework-bom to v7.1.0)
+  # pull: 27838 (PR title: Update dependency org.springframework.security:spring-security-bom to v7.2.0)
+  # pull: 27842 (PR title: Extract the experimental job list row into a reusable tag)
+  # pull: 27846 (PR title: Update dependency @webcomponents/webcomponentsjs to v2.8.1)
+  # pull: 27859 (PR title: Update dependency webpack to v5.113.0)
+  # pull: 27860 (PR title: Update dependency org.jenkins-ci.plugins:junit to v1466)
+  # pull: 27861 (PR title: Update dependency org.jenkins-ci.plugins:matrix-project to v954)
+  # pull: 27862 (PR title: Update dependency org.jenkins-ci.plugins:scm-api to v732)
+  # pull: 27863 (PR title: Update stapler.version to v2131)
+
+  - version: '2.593'
+    date: 2026-12-01
+    changes:
+      - type: rfe
+        category: rfe
+        pull: 27902
+        authors:
+          - timja
+        pr_title: Expand folders in place on the experimental dashboard's All 
+          tab
+        message: |-
+          Experimental dashboard: expand folders in place on the All tab.
+      - type: rfe
+        category: rfe
+        pull: 27901
+        authors:
+          - timja
+        pr_title: Show the experimental dashboard on folders
+        message: |-
+          Experimental dashboard: show the dashboard on folders.
+      - type: rfe
+        category: rfe
+        pull: 27881
+        authors:
+          - timja
+        pr_title: List search results whose own name matches first on the All 
+          tab, and say how a search went
+        message: |-
+          Experimental dashboard: list items whose own name matches a search first on the All tab.
+      - type: rfe
+        category: rfe
+        pull: 27880
+        authors:
+          - timja
+        pr_title: Find recent builds without checking every folder again for 
+          each job
+        message: |-
+          Experimental dashboard: show recently finished builds while they are still being found after a restart.
+      - type: rfe
+        category: rfe
+        pull: 27879
+        authors:
+          - timja
+        pr_title: Send the Recent tab's rows again only when they change
+        message: |-
+          Experimental dashboard: say when the Recent tab fails to refresh, and only send its rows again when they change.
+      - type: rfe
+        category: rfe
+        pull: 27878
+        authors:
+          - renovate[bot]
+          - timja
+        pr_title: Do less work for each row of the Recent tab
+        message: |-
+          Experimental dashboard: show how many builds are running on the Recent tab, and round build times so they change less often.
+      - type: rfe
+        category: rfe
+        pull: 27916
+        authors:
+          - janfaracik
+        pr_title: Treat hyphens, underscores and spaces as equal in search
+        message: |-
+          Treat hyphens, underscores and spaces as equal in search.
+      - type: rfe
+        category: rfe
+        pull: 27540
+        authors:
+          - janfaracik
+        pr_title: Extend elevation variables to backgrounds
+        message: |-
+          Extend elevation variables to backgrounds.
+      - type: rfe
+        category: rfe
+        pull: 27782
+        authors:
+          - mawinter69
+          - MarkEWaite
+        pr_title: Make the buildTimeTrend page available for the new build list 
+          and render build time trend as inline svg
+        message: |-
+          Make the buildTimeTrend page available for the new build list and include it as a theme aware inline SVG instead of a plain PNG file.
+      - type: rfe
+        category: rfe
+        pull: 27849
+        authors:
+          - janfaracik
+          - timja
+        pr_title: Show Manage Jenkins links in Command Palette
+        message: |-
+          Show Manage Jenkins links in Command Palette.
+      - type: rfe
+        category: rfe
+        pull: 27083
+        issue: 27993
+        authors:
+          - umbertocicciaa
+          - MarkEWaite
+        pr_title: "[JENKINS-27993] Return useful plugin data from /pluginManager/api/json"
+        message: |-
+          Return <code>shortName</code>, <code>url</code>, <code>version</code>, <code>displayName</code>, <code>active</code>, <code>enabled</code>, and <code>hasUpdate</code> in <code>/pluginManager/api/json</code> at the default depth.
+      - type: rfe
+        category: developer
+        pull: 27637
+        authors:
+          - timja
+        pr_title: Bind descriptors to JavaScript by their URL rather than in the
+          session
+        message: |-
+          Bind descriptors to JavaScript by their URL rather than in the HTTP session.
+      - type: rfe
+        category: developer
+        pull: 10983
+        authors:
+          - StefanSpieker
+          - krisstern
+          - MarkEWaite
+        pr_title: Add some jelly documentation for `step` for numbers
+        message: |-
+          Add Jelly <code>step</code> documentation.
+      - type: rfe
+        category: developer
+        pull: 27869
+        authors:
+          - jglick
+        pr_title: Delete `DescendantFileSelector`
+        message: |-
+          Delete <code>DescendantFileSelector</code>.
+      - type: bug
+        category: regression
+        pull: 26913
+        authors:
+          - preetham-18-developer
+        pr_title: Restore notifications for POST context menu actions
+        message: |-
+          Restore success and failure notifications for POST context menu actions (regression in 2.557).
+      - type: bug
+        category: bug
+        pull: 27915
+        authors:
+          - simonkundrik
+        pr_title: Give the configure links in lists an accessible name
+        message: |-
+          Give the configure links of nodes, clouds, log recorders and users a name for screen readers.
+      - type: bug
+        category: bug
+        pull: 27892
+        authors:
+          - simonkundrik
+        pr_title: Fix the link and avatar of a build started by a user that no 
+          longer exists
+        message: |-
+          Fix the link and the avatar of a build that a user who no longer exists started.
+      - type: bug
+        category: bug
+        pull: 27888
+        authors:
+          - simonkundrik
+        pr_title: Fix the missing texts of the list of artifacts of a build
+        message: |-
+          Show the note that the list of artifacts of a running build may be incomplete, and use the translations of the link to view an artifact.
+      - type: bug
+        category: bug
+        pull: 27502
+        authors:
+          - doraem-on
+        pr_title: Stop repeated layout updates after dismissing administrative 
+          warnings
+        message: |-
+          Stop repeated layout updates after dismissing an administrative warning in Manage Jenkins.
+      - type: bug
+        category: bug
+        pull: 27867
+        authors:
+          - sboardwell
+        pr_title: Bound the "**/" fallback scan in validateAntFileMask
+        message: |-
+          Avoid unbounded directory scanning when <code>archiveArtifacts</code> (and other callers of <code>validateAntFileMask</code>) fail to match a file mask in a workspace with many directories.
+      - type: bug
+        category: bug
+        pull: 27816
+        issue: 56378
+        authors:
+          - kpunia306
+        pr_title: "[JENKINS-56378] Fix NullPointerException in ReverseBuildTrigger
+          form validation without project context"
+        message: |-
+          Prevent upstream project validation error message when upstream project is not yet specified.
+      - type: bug
+        category: bug
+        pull: 27877
+        authors:
+          - timja
+        pr_title: Match the user on the Recent tab whatever the case of their ID
+        message: |-
+          Experimental dashboard: mark builds started by the current user, or with their changes, when their user ID differs in case.
+      - type: bug
+        category: bug
+        pull: 27868
+        authors:
+          - timja
+        pr_title: Prevent intermittent failures of concurrent CLI connections 
+          over HTTP and fix flakey test
+        message: |-
+          Prevent intermittent failures of concurrent CLI connections over HTTP.
+      - type: bug
+        category: bug
+        pull: 27850
+        authors:
+          - janfaracik
+        pr_title: Remove Users from Command Palette results
+        message: |-
+          Remove Users from Command Palette results.
+
+  # pull: 27631 (PR title: Update Node.js to v26)
+  # pull: 27870 (PR title: Download Corepack instead of relying on the Node.js distribution)
+  # pull: 27871 (PR title: Update dependency @babel/core to v8.1.3)
+  # pull: 27872 (PR title: Update dependency sass-loader to v17.1.1)
+  # pull: 27873 (PR title: Update dependency stylelint to v18.1.0)
+  # pull: 27874 (PR title: Update jenkins/ath Docker tag to v6814)
+  # pull: 27894 (PR title: Update dependency io.jenkins.plugins:bootstrap5-api to v5.3.9-1156.va_4c7fef67c56)
+  # pull: 27895 (PR title: Update dependency postcss-loader to v8.2.2)
+  # pull: 27896 (PR title: Update Yarn to v4.19.0)
+  # pull: 27897 (PR title: Update dependency org.jenkins-ci.plugins:credentials to v1521)
+  # pull: 27899 (PR title: Prevent potential NullPointerException in SCMTrigger$DescriptorImpl#clogCheck)
+  # pull: 27904 (PR title: Update dependency io.jenkins.plugins:prism-api to v1.30.0-818.v187d7075b_db_8)
+  # pull: 27905 (PR title: Update dependency org.jenkins-ci.plugins:script-security to v1436.1438.v3dc5ef7d16f2)
+  # pull: 27907 (PR title: Fill in since annotations)
+  # pull: 27909 (PR title: docs: fix duplicated is in CONTRIBUTING pull request section)
+  # pull: 27910 (PR title: Update dependency stylelint-checkstyle-reporter to v2)
+  # pull: 27914 (PR title: Update dependency org.awaitility:awaitility to v4.4.0)
+  # pull: 27917 (PR title: Deduplicate action icon checks into MenuActions)
+  # pull: 27919 (PR title: Update dependency io.jenkins.plugins:prism-api to v1.30.0-830.v51e96b_cd8df4)
+  # pull: 27923 (PR title: Replace array spread in Command Palette for HtmlUnit compatibility)
+  # pull: 27924 (PR title: Fix and simplify Copy button styling)
+  # pull: 27926 (PR title: Update dependency vitest to v5.1.2)
+  # pull: 27927 (PR title: Update dependency org.jenkins-ci.plugins:display-url-api to v2.226.vff1391f4a_9c4)
+  # pull: 27928 (PR title: Update dependency org.jenkins-ci.plugins:ant to v536)
+  # pull: 27936 (PR title: Update dependency vite to v8.4.0)
+  # pull: 27940 (PR title: Use variable for nodeDownloadRoot in pom.xml)
+
+  - version: '2.594'
+    date: 2026-12-08
+    changes:
+      - type: major rfe
+        category: major rfe
+        pull: 27918
+        authors:
+          - janfaracik
+        pr_title: Drill into folders, jobs and Manage Jenkins in the Command 
+          Palette
+        message: |-
+          Drill into folders, jobs and Manage Jenkins in the Command Palette
+      - type: rfe
+        category: rfe
+        pull: 27982
+        authors:
+          - janfaracik
+        pr_title: Nodes and Logs pages are now drillable in Command Palette
+        message: |-
+          Nodes and Logs pages are now drillable in Command Palette
+      - type: rfe
+        category: rfe
+        pull: 27983
+        authors:
+          - janfaracik
+        pr_title: Show experimental Tabs in Command Palette
+        message: |-
+          Show experimental Tabs in Command Palette
+      - type: rfe
+        category: rfe
+        pull: 27925
+        authors:
+          - janfaracik
+        pr_title: Refine UX of dropdowns
+        message: |-
+          Refine UX of dropdowns
+      - type: rfe
+        category: rfe
+        pull: 27448
+        authors:
+          - Kanhaiya76618
+          - MarkEWaite
+        pr_title: Display active system notifications badge on System management
+          link
+        message: |-
+          Display active system notifications badge on the System item in Manage Jenkins
+      - type: rfe
+        category: developer
+        pull: 27430
+        authors:
+          - jglick
+        pr_title: "`AgentToControllerCallable`"
+        message: |-
+          Deprecate <code>SlaveToMasterCallable</code> in favor of a new recordfriendly <code>AgentToControllerCallable</code>
+      - type: bug
+        category: bug
+        pull: 27993
+        authors:
+          - kccrcodes
+        pr_title: Return 400 for an unknown RSS feed flavor instead of a 
+          NullPointerException
+        message: |-
+          Return a "400 Bad Request" instead of a server error for an unknown <code>flavor</code> on RSS feed URLs
+      - type: bug
+        category: bug
+        pull: 27971
+        authors:
+          - shabnam311
+        pr_title: Fix NullPointerException in Job#doRssChangelog for 
+          non-AbstractBuild runs
+        message: |-
+          Fix <code>NullPointerException</code> in the job RSS changelog feed for Pipeline jobs and other jobs that are not <code>AbstractBuild</code>s.
+      - type: bug
+        category: bug
+        pull: 27964
+        authors:
+          - simonkundrik
+        pr_title: Fix build names showing as HTML entities on the Build Time 
+          Trend page
+        message: |-
+          Fix build names containing <code>&</code>, <code><</code> or <code>></code> showing as HTML entities on the Build Time Trend page.
+      - type: bug
+        category: bug
+        pull: 27445
+        issue: 31511
+        authors:
+          - Bryandero98
+        pr_title: "[JENKINS-31511] Do not match hidden text in the plugin manager
+          filter"
+        message: |-
+          Stop matching text that isn't shown, such as the names of a plugin's dependencies, when filtering the installed and updates pages of the plugin manager.
+      - type: bug
+        category: bug
+        pull: 27830
+        authors:
+          - Kaushalt2004
+        pr_title: Show help for Maven build step fields without the Maven 
+          Integration plugin
+        message: |-
+          Show help for the POM, JVM Options and Use private Maven repository fields in the Invoke top-level Maven targets build step when the Maven Integration plugin is not installed.
+
+  # pull: 27629 (PR title: Update mina-sshd.version to v2.20.1)
+  # pull: 27942 (PR title: Lock file maintenance)
+  # pull: 27945 (PR title: Update dependency eslint-config-prettier to v10.1.9)
+  # pull: 27946 (PR title: Update dependency org.jenkins-ci.plugins:bouncycastle-api to v2.30.1.87-312.v7904f076cdfd)
+  # pull: 27947 (PR title: Update dependency postcss to v8.5.34)
+  # pull: 27948 (PR title: Update softprops/action-gh-release action to v3.0.5)
+  # pull: 27949 (PR title: Update dependency com.puppycrawl.tools:checkstyle to v14.5.0)
+  # pull: 27950 (PR title: Update Node.js to v26.14.0)
+  # pull: 27951 (PR title: Update dependency org.jenkins-ci.plugins:junit to v1467)
+  # pull: 27957 (PR title: Update dependency jaxen:jaxen to v2.1.0)
+  # pull: 27958 (PR title: Update pull request template with common practices)
+  # pull: 27960 (PR title: Update babel monorepo to v8.1.4)
+  # pull: 27961 (PR title: Update dependency eslint to v10.16.0)
+  # pull: 27962 (PR title: Fill in since annotations)
+  # pull: 27966 (PR title: Update dependency org.jenkins-ci.plugins.workflow:workflow-step-api to v730)
+  # pull: 27970 (PR title: Update dependency globals to v17.15.0)
+  # pull: 27972 (PR title: Update dependency vite to v8.4.1)
+  # pull: 27975 (PR title: Limit LTS labelling workflow to opened and edited PRs)
+  # pull: 27976 (PR title: Update dependency stylelint to v18.2.0)
+  # pull: 27977 (PR title: Update babel monorepo to v8.1.5)
+  # pull: 27978 (PR title: Fix SpotBugs warning in UserIdCause)
+  # pull: 27979 (PR title: Prevent potential NullPointerException in PluginServletFilter#removeFilter)
+  # pull: 27987 (PR title: Update dependency prettier to v3.10.2)
+  # pull: 27988 (PR title: Update dependency org.jenkins-ci.plugins:credentials to v1522)
+  # pull: 27989 (PR title: Update dependency org.jenkins-ci.plugins:junit to v1468)
+  # pull: 27994 (PR title: Update dependency corepack to v0.37.0)
+  # pull: 28001 (PR title: Update dependency org.jenkins-ci:winstone to v8.1057.v83c12630f5a_d)
+  # pull: 28002 (PR title: Lock file maintenance)
 
 # DO NOT EDIT THIS FILE DIRECTLY ON GITHUB IF YOU HAVE COMMIT ACCESS
 # ALL CHANGES MUST GO THROUGH PULL REQUESTS
