@@ -21,7 +21,7 @@ And for a long time, getting around it meant starting from the same page, scanni
 
 With Jenkins 2.585, the new Manage Jenkins experience is enabled by default for everyone on the weekly line, and it's coming to LTS in Jenkins 2.592.1.
 We've tested it a bunch over the last year, and we're pretty darn happy with how it's feeling.
-This update is a big part of our ongoing effort to redesign Jenkins - leading us towards our first major release in a decade.
+This update is a big part of our ongoing effort to redesign Jenkins - leading us towards our first major release in over a decade.
 
 Clicking Manage Jenkins now takes you straight into settings, and every page has a sidebar listing everything else in Manage Jenkins.
 It's super easy to jump from System configuration to Security to Nodes in just a few clicks.
