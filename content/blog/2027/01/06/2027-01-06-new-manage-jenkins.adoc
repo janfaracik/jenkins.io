@@ -16,57 +16,50 @@ links:
 
 image:/images/post-images/2027/01/06/new-manage-jenkins.png[A new way to Manage Jenkins]
 
-Every Jenkins administrator spends time in Manage Jenkins.
-It's where you install plugins, set up security, add credentials, and keep your controller running.
-For years, getting anywhere meant starting from the same page, scanning a long grid of links, and finding your way back there each time you wanted to go somewhere else.
-We wanted Manage Jenkins to feel less like a directory and more like a place you can actually work in.
+Manage Jenkins is where you install plugins, set up security, add credentials, and keep your controller running.
+And for a long time, getting around it meant starting from the same page, scanning a long grid of links, and heading back there every time you wanted to go somewhere else.
 
-The redesigned Manage Jenkins has been the default in weekly releases since Jenkins 2.585, and it's coming to LTS in Jenkins 2.592.1.
-It started out as an opt-in experiment, and it's now how you configure, maintain, and secure your Jenkins controller.
-It's also one step in our ongoing redesign of Jenkins, which is building toward the next major release.
+With Jenkins 2.585, the new Manage Jenkins experience is enabled by default for everyone on the weekly line, and it's coming to LTS in Jenkins 2.592.1.
+We've tested it a bunch over the last year, and we're pretty darn happy with how it's feeling.
+This update is a big part of our ongoing effort to redesign Jenkins - leading us towards our first major release in a decade.
 
-The biggest change is that the hub page is gone.
-Clicking Manage Jenkins now takes you straight into the settings, and every page has a sidebar that lists everything else in Manage Jenkins.
-Moving from system configuration to security to nodes is a single click, with no trip back to an overview in between.
-The sidebar also makes it easier to see where you are, which matters on a controller with dozens of plugins adding their own pages.
+Clicking Manage Jenkins now takes you straight into settings, and every page has a sidebar listing everything else in Manage Jenkins.
+It's super easy to jump from System configuration to Security to Nodes in just a few clicks.
 
 image::/images/post-images/2027/01/06/placeholder-sidebar.svg[Manage Jenkins with the new sidebar]
 
 That same sidebar is what makes Manage Jenkins work on smaller screens.
-On a phone or tablet it collapses out of the way and opens when you need it, so the page you're working on gets the full width of the screen.
-Checking on a controller or changing a setting no longer has to wait until you're back at your desk.
+On a phone or tablet it collapses out of the way until you need it, giving the page you're working on the full width of the screen.
+So if you need to check on your controller or tweak a setting on the go, you can.
 
-Plugins got the same treatment.
-The plugin pages are simpler, and they're one click away from anywhere in Manage Jenkins, so installing or updating a plugin no longer means hunting for the right link.
+Plugin management is now simpler, and it's just one click away from any Manage Jenkins page - making it faster and easier than ever to install and update plugins.
 
 image::/images/post-images/2027/01/06/placeholder-plugins.svg[The simplified plugin pages]
 
-We also looked closely at how settings get saved.
-Most configuration pages used to have both 'Save' and 'Apply' buttons, and the difference between them was easy to forget.
-There's now a single 'Save' button, and it keeps you on the page you're editing, so you can save a change and carry on with the next one.
+We've also simplified saving.
+Most configuration pages used to have both 'Save' and 'Apply' buttons, and it was never quite clear which one you wanted.
+Now there's just 'Save', and it keeps you on the same page so you can carry on where you left off.
 
-None of this would mean much if plugin pages still looked out of place, so we've been working with plugin maintainers along the way.
-Several popular plugins already fit the new design, including
+Popular plugins have already been updated for the new design, including
 link:/blog/2026/04/02/redesigned-credentials-plugin/[Credentials] and
 https://plugins.jenkins.io/matrix-auth/[Matrix Authorization Strategy].
-If you maintain a plugin, take a look at how it fits in the new layout.
+If you maintain a plugin, be sure to check out how it looks in the new layout.
 
 image::/images/post-images/2027/01/06/placeholder-credentials.svg[The Credentials plugin in the new Manage Jenkins]
 
 ---
 
-=== Available now
+=== Available now 🚀
 
-If you run weekly releases, you've had the new pages since Jenkins 2.585.
-If you're on LTS, you'll get them when you upgrade to Jenkins 2.592.1.
+The new Manage Jenkins experience is available now for weekly users on Jenkins 2.585 and later, and for LTS users from Jenkins 2.592.1.
 
-The option to switch back to the old layout will be removed in a future release, so let us know if anything is stopping you from using the new one.
-Known issues are tracked in link:https://github.com/jenkinsci/sig-ux/issues/10[jenkinsci/sig-ux#10].
+The option to switch back to the old layout will be removed in a future release, so let us know about anything that's holding you back.
+Known open issues are tracked in link:https://github.com/jenkinsci/sig-ux/issues/10[jenkinsci/sig-ux#10].
 
 ---
 
-To join the discussion about the Jenkins UI and UX, come along to the link:/sigs/ux[User Experience SIG].
+If you want to get involved in the UI and UX discussions of Jenkins join the link:/sigs/ux[User Experience SIG].
 
-Plugin developers can find components and patterns to use in the link:https://weekly.ci.jenkins.io/design-library/[Design Library].
+Take advantage of new components and patterns in your plugin via the link:https://weekly.ci.jenkins.io/design-library/[Design Library].
 
-Our monthly meetings are on link:https://www.youtube.com/playlist?list=PLN7ajX_VdyaOnsIIsZHsv_fM9QhOcajWe[YouTube], and you can follow work in progress on link:https://github.com/jenkinsci/jenkins/pulls?q=is%3Apr+is%3Aopen+label%3Aweb-ui[GitHub].
+You can watch our monthly meetings on link:https://www.youtube.com/playlist?list=PLN7ajX_VdyaOnsIIsZHsv_fM9QhOcajWe[YouTube] and you can view in-progress work on link:https://github.com/jenkinsci/jenkins/pulls?q=is%3Apr+is%3Aopen+label%3Aweb-ui[GitHub].
