@@ -24,7 +24,7 @@ We've tested it a bunch over the last year, and we're pretty darn happy with how
 This update is a big part of our ongoing effort to redesign Jenkins - leading us towards our first major release in over a decade.
 
 Clicking Manage Jenkins now takes you straight into settings, and every page has a sidebar listing everything else in Manage Jenkins.
-It's super easy to jump from System configuration to Security to Nodes in just a few clicks.
+It's super easy to jump from Appearance to Security to Nodes in just a few clicks.
 
 image::/images/post-images/2027/01/06/placeholder-sidebar.svg[Manage Jenkins with the new sidebar]
 
