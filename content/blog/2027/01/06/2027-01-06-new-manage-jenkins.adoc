@@ -26,7 +26,16 @@ This update is a big part of our ongoing effort to redesign Jenkins - leading us
 Clicking Manage Jenkins now takes you straight into settings, and every page has a sidebar listing everything else in Manage Jenkins.
 It's super easy to jump from Appearance to Security to Nodes in just a few clicks.
 
-image::/images/post-images/2027/01/06/sidebar.png[Manage Jenkins with the new sidebar, role=rounded]
+++++
+<div class="imageblock rounded">
+  <div class="content">
+    <picture>
+      <source srcset="/images/post-images/2027/01/06/sidebar-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="/images/post-images/2027/01/06/sidebar.png" alt="Manage Jenkins with the new sidebar">
+    </picture>
+  </div>
+</div>
+++++
 
 That same sidebar is what makes Manage Jenkins work on smaller screens.
 On a phone or tablet it collapses out of the way until you need it, giving the page you're working on the full width of the screen.
@@ -34,7 +43,16 @@ So if you need to check on your controller or tweak a setting on the go, you can
 
 Plugin management is now simpler, and it's just one click away from any Manage Jenkins page - making it faster and easier than ever to install and update plugins.
 
-image::/images/post-images/2027/01/06/plugins.png[The simplified plugin pages, role=rounded]
+++++
+<div class="imageblock rounded">
+  <div class="content">
+    <picture>
+      <source srcset="/images/post-images/2027/01/06/plugins-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="/images/post-images/2027/01/06/plugins.png" alt="The simplified plugin pages">
+    </picture>
+  </div>
+</div>
+++++
 
 We've also simplified saving.
 Most configuration pages used to have both 'Save' and 'Apply' buttons, and it was never quite clear which one you wanted.
@@ -45,7 +63,16 @@ link:/blog/2026/04/02/redesigned-credentials-plugin/[Credentials] and
 https://plugins.jenkins.io/matrix-auth/[Matrix Authorization Strategy].
 If you maintain a plugin, be sure to check out how it looks in the new layout.
 
-image::/images/post-images/2027/01/06/credentials.png[The Credentials plugin in the new Manage Jenkins, role=rounded]
+++++
+<div class="imageblock rounded">
+  <div class="content">
+    <picture>
+      <source srcset="/images/post-images/2027/01/06/credentials-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="/images/post-images/2027/01/06/credentials.png" alt="The Credentials plugin in the new Manage Jenkins">
+    </picture>
+  </div>
+</div>
+++++
 
 ---
 
